@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jak chcemy razem pracować?</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--sun:#ffc21a;--sun2:#fff4cf;--fu:#d1127b;--fu2:#fde9f3;--teal:#0b8f7d;--ink:#1d1a24;--mute:#6b6675;--line:#e7e2ea;--paper:#fffdf8;--ok:#0b8f5d;--bad:#c62828;--k1:#0b8f7d;--k2:#e86a12;--k3:#7a4fd6}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,Arial,sans-serif;color:var(--ink);background:var(--paper);font-size:16px;line-height:1.55}
+h1,h2,h3{font-family:Archivo,Arial,sans-serif;line-height:1.15;margin:0 0 .45em}
+h1{font-size:clamp(32px,6vw,58px);font-weight:800;letter-spacing:-.01em}
+h2{font-size:clamp(24px,3.4vw,34px);font-weight:800}
+h3{font-size:18px;font-weight:600}
+.wrap{max-width:1100px;margin:0 auto;padding:0 16px}
+section{padding:44px 0;border-top:1px solid var(--line)}
+.hero{background:var(--sun);border:0;padding:56px 0 46px}
+.hero p{font-size:19px;max-width:780px}
+.pill{display:inline-block;background:var(--ink);color:#fff;border-radius:999px;padding:4px 12px;font:600 13px Inter;margin-bottom:14px}
+.lead{font-size:18px;color:#3b3644;max-width:800px}
+.muted{color:var(--mute);font-size:14px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
+.chip{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.chip b{display:block}
+.chip span{font-size:13px;color:var(--mute)}
+.strength{background:var(--fu2);border-left:6px solid var(--fu);padding:16px 18px;border-radius:12px;margin:0 0 20px}
+.ktabs{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
+.ktabs button{border:2px solid var(--c);background:#fff;color:var(--ink);border-radius:999px;padding:9px 16px;font:600 15px Inter;cursor:pointer}
+.ktabs button.on{background:var(--c);color:#fff}
+.kpanel{display:none}.kpanel.on{display:block}
+.khead{border-left:8px solid var(--c);padding-left:14px;margin-bottom:16px}
+table{border-collapse:collapse;width:100%}
+.week td,.week th{border:1px solid var(--line);padding:8px;vertical-align:top;font-size:14px;background:#fff}
+.week th{background:#f7f4f8;text-align:left;font-weight:600}
+.week td.two{background:var(--fu2)}
+.scroll{overflow-x:auto}
+.payers li{margin:6px 0}
+.scale{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:10px}
+.scale .card{border-top:5px solid var(--c)}
+.big{font:800 28px Archivo}
+.pos{color:var(--ok)}.neg{color:var(--bad)}
+.btn{border:0;border-radius:10px;padding:10px 16px;font:600 15px Inter;cursor:pointer;background:var(--ink);color:#fff}
+.btn.light{background:#fff;color:var(--ink);border:1px solid var(--line)}
+/* symulator */
+.sim{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:18px;align-items:start}
+@media(max-width:940px){.sim{grid-template-columns:1fr}}
+.results{position:sticky;top:12px}
+@media(max-width:940px){.results{position:static}}
+.stepper{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff;flex:none}
+.stepper button{border:0;background:#f5f2f6;width:34px;height:34px;font:600 18px Inter;cursor:pointer}
+.stepper input{width:70px;border:0;text-align:center;font:600 15px Inter;height:34px;-moz-appearance:textfield}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid #f1edf3;flex-wrap:wrap}
+.row label{flex:1;min-width:180px;font-size:15px}
+.row .u{font-size:12px;color:var(--mute);width:70px}
+.ppl{display:grid;gap:10px}
+.prs{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px;border:1px solid var(--line);border-radius:12px;background:#fff}
+.prs.off{opacity:.5}
+.prs .nm{font-weight:600;min-width:200px}
+.count{display:flex;align-items:center;gap:12px;background:var(--ink);color:#fff;border-radius:12px;padding:10px 14px;margin:10px 0}
+.count .big{color:var(--sun)}
+.presets{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.presets button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 12px;font:500 14px Inter;cursor:pointer}
+.res h3{margin-top:16px}
+.res .line{margin:4px 0}
+.need li{margin:3px 0}
+.legend{font-size:13px;color:var(--mute);display:flex;gap:14px;flex-wrap:wrap;margin:6px 0}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.hours{height:16px;border-radius:8px;background:#eee;overflow:hidden;display:flex;margin:6px 0}
+select{border:1px solid var(--line);border-radius:8px;padding:7px;font:14px Inter;background:#fff}
+details summary{cursor:pointer;color:var(--mute);font-size:14px;margin-top:8px}
+.numtab td,.numtab th{border-bottom:1px solid var(--line);padding:4px 6px;text-align:right;font-size:13px}
+.numtab td:first-child,.numtab th:first-child{text-align:left}
+.end .card{border-top:6px solid var(--sun)}
+.trial{display:flex;gap:10px;align-items:flex-start;cursor:pointer}
+.trial input{margin-top:5px}
+.chosen{display:none;background:var(--ink);color:#fff;border-radius:16px;padding:18px;margin-top:16px}
+.chosen input,.chosen textarea{width:100%;border:0;border-radius:8px;padding:8px;font:15px Inter;margin-top:4px}
+footer{padding:30px 0 60px;color:var(--mute);font-size:13px}
+@media(max-width:600px){.row label{min-width:100%}.prs .nm{min-width:100%}.stepper input{width:56px}}
+@media print{.sim aside{position:static}.ktabs,.presets,.btn{display:none}section{page-break-inside:avoid}}
+</style>
+</head>
+<body>
+
+<section class="hero"><div class="wrap">
+  <span class="pill">Do rozmowy · dane przykładowe</span>
+  <h1>Jak chcemy razem pracować?</h1>
+  <p>Ta strona nie zakłada odpowiedzi. Pomaga sprawdzić, czy chcemy dalej pracować razem, w jakim składzie i jak – a także czy każda z nas woli pójść własną drogą. Wszystkie liczby są przykładowe i każdą można zmienić w symulatorze. Nic się tu nie zapisuje.</p>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Co już umiecie i co można z tego zbudować</h2>
+  <div class="strength"><b>Rdzeń każdej drogi:</b> umiecie bezpiecznie prowadzić wielomiesięczną terapię psa agresywnego – wiecie, jakie zabezpieczenia są potrzebne, kiedy pracować we dwie, jak przygotować boks, wybieg i przejścia, jak dokumentować postępy i jak łączyć pracę behawioralną z oceną medyczną. W Polsce nie ma kursu ani organizacji, która robi to w ten sposób.</div>
+  <p class="muted">Pełne możliwości Żółtych Boksów – i kto za każdą z nich płaci:</p>
+  <div class="chips" id="chips"></div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Trzy kierunki – przez zwykły tydzień pracy</h2>
+  <p class="lead">Każdy kierunek pokazujemy tak samo: jak wygląda tydzień, kto za co odpowiada, kto płaci i przy jakiej skali to się opłaca. Kierunki można łączyć.</p>
+  <div class="ktabs" id="ktabs"></div>
+  <div id="kpanels"></div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>A może każda swoją drogą?</h2>
+  <p class="lead">To też jest dobre zakończenie. Poniżej to samo wyliczenie dla jednej osoby i dla dwóch – żeby było widać, co zmienia skład.</p>
+  <div class="grid g3" id="solo"></div>
+</div></section>
+
+<section id="sprawdz"><div class="wrap">
+  <h2>Sprawdź wariant</h2>
+  <p class="lead">Wybierz, kto jest w zespole, ile godzin daje, ile zleceń zakładacie i kiedy klienci płacą. Wynik pojawia się od razu. Ten sam wzór liczy arkusz Excel „Zolte Boksy sprawdz wariant.xlsx”.</p>
+  <div class="presets" id="presets"></div>
+  <div class="sim">
+    <div>
+      <h3>Kto jest w zespole?</h3>
+      <div class="ppl" id="ppl"></div>
+      <div class="count"><span>Ten wariant zakłada</span><span class="big" id="nPeople">3</span><span id="nPeopleTxt">osoby</span></div>
+      <h3 style="margin-top:20px">Ile chcemy zarabiać?</h3>
+      <div class="card" id="money"></div>
+      <h3 style="margin-top:20px">Ile zleceń zakładamy? (miesięcznie, chyba że napisano inaczej)</h3>
+      <div class="card" id="orders"></div>
+      <h3 style="margin-top:20px">Kiedy klienci płacą?</h3>
+      <div class="card" id="timing"></div>
+      <h3 style="margin-top:20px">Ośrodek u partnera (opcjonalnie)</h3>
+      <div class="card" id="center"></div>
+    </div>
+    <aside class="results card res" id="results"></aside>
+  </div>
+</div></section>
+
+<section class="end"><div class="wrap">
+  <h2>Jedna rzecz do wypróbowania przez 90 dni</h2>
+  <p class="lead">Na koniec spotkania wystarczy jedna decyzja, którą wybierzecie same. Nic nie jest zapisywane – jeśli chcecie zachować wybór, użyjcie „Drukuj”.</p>
+  <div class="grid g2" id="trials"></div>
+  <div class="chosen" id="chosen">
+    <h3 id="chosenTitle"></h3>
+    <div class="grid g3">
+      <label>Kto się czego podejmuje?<textarea rows="3"></textarea></label>
+      <label>Po czym poznamy, że warto iść dalej?<textarea rows="3"></textarea></label>
+      <label>Kiedy oceniamy?<input type="date"></label>
+    </div>
+    <p><button class="btn light" onclick="window.print()">Drukuj / zapisz jako PDF</button></p>
+  </div>
+</div></section>
+
+<footer><div class="wrap">Dane przykładowe. Strona nie zawiera prywatnych finansów ani odpowiedzi osób i niczego nie zapisuje. Źródła cen i stawek: research z 14.12.2026 (moduły M1–M6); normy czasu to założenia do poprawy przez zespół.</div></footer>
+
+<script>// Silnik „Sprawdź wariant” – liczy dokładnie to, co arkusz Excel „Zolte Boksy sprawdz wariant.xlsx”.
+// Każda formuła ma odpowiednik w arkuszu „Miesiące” (nazwy wierszy w komentarzach).
+function calc(I) {
+  const M = 12, mo = [...Array(M)].map((_, i) => i + 1);
+  const act = I.persons.map(p => p.on ? 1 : 0);
+  const n = act.reduce((a, b) => a + b, 0);
+  const cap_w = I.persons.reduce((a, p) => a + (p.on ? p.h : 0), 0);
+  const vetOn = I.persons.some(p => p.on && p.vet) ? 1 : 0;
+  const vk = I.vkons * vetOn;
+  const gmCount = Math.max(0, I.gmEnd - I.gmStart + 1);
+  const pairF = 1 + I.pair;
+  const row = f => mo.map(f);
+  const gmU = row(m => (m >= I.gmStart && m <= I.gmEnd && gmCount > 0) ? I.gmYear / gmCount : 0);      // u_g
+  const kursU = row(m => (I.kursN >= 1 && m === I.kursM1 ? 1 : 0) + (I.kursN >= 2 && m === I.kursM2 ? 1 : 0)); // u_c
+  const oOn = row(m => (I.oBox > 0 && m >= I.oStart) ? 1 : 0);
+  const dd = row((m, i) => oOn[i] * I.oBox * I.oOcc * I.days);                                         // u_o
+  const R_k = row(() => I.kons * I.pk), R_v = row(() => vk * I.pv);
+  const R_g = gmU.map(u => u * I.pg), R_s = row(() => I.szk * I.ps);
+  const R_c = kursU.map(u => u * I.nc * I.pc), R_w = row(() => I.ws * I.nw * I.pw);
+  const R_o = dd.map(d => d * I.oRate);
+  const R = mo.map((_, i) => R_k[i] + R_v[i] + R_g[i] + R_s[i] + R_c[i] + R_w[i] + R_o[i]);
+  const lag = (arr, L, i) => (i - L >= 0 ? arr[i - L] : 0);
+  const rec = mo.map((_, i) => R_k[i] + R_v[i] + R_c[i] + R_w[i] + lag(R_g, I.gmLag, i) + lag(R_s, I.szLag, i) + lag(R_o, I.oLag, i));
+  const cDirect = mo.map((_, i) => I.tb * (R_g[i] + R_s[i]) + I.cc * R_c[i] + I.cw * R_w[i]);
+  const cOvar = dd.map(d => d * I.oVar);
+  const cOfix = oOn.map(o => o * (I.oBox * I.oRentBox + I.oFte * I.oFteCost + I.oOther));
+  const cFix = row(() => I.fix);
+  const cost = mo.map((_, i) => cDirect[i] + cOvar[i] + cOfix[i] + cFix[i]);
+  const pay = row(() => n * I.target / I.conv);
+  const avail = [], bal = [];
+  mo.forEach((_, i) => { const prev = i ? bal[i - 1] : I.cash0; avail[i] = prev + rec[i] - cost[i]; bal[i] = avail[i] - pay[i]; });
+  // godziny
+  const hOrd = mo.map((_, i) => I.kons * I.hk + vk * I.hv + gmU[i] * I.hg * pairF + I.szk * I.hs * pairF + kursU[i] * I.hc + I.ws * I.hw + dd[i] * I.ho * pairF);
+  const hFix = row(() => n * I.hadm + I.hsale);
+  const hCap = row(() => cap_w * I.wk);
+  // roczne
+  const S = a => a.reduce((x, y) => x + y, 0);
+  const rev = S(R), varC = S(cDirect) + S(cOvar), fixC = S(cOfix) + S(cFix);
+  const contrib = rev - varC;
+  const availPay = contrib - fixC;
+  const perPerson = n > 0 ? availPay / 12 / n * I.conv : 0;
+  const payNeed = n * I.target / I.conv * 12;
+  const k = contrib > 0 ? (payNeed + fixC) / contrib : null;
+  const hOrdY = S(hOrd), hFixY = S(hFix), hCapY = S(hCap);
+  const needW = (hOrdY + hFixY) / 12 / I.wk;
+  const needWk = k === null ? null : (k * hOrdY + hFixY) / 12 / I.wk;
+  const peakGap = Math.max(...mo.map((_, i) => hOrd[i] + hFix[i] - hCap[i])) / I.wk;
+  let cr = 0, cc = 0; const safe = mo.map((_, i) => { cr += rec[i]; cc += cost[i]; return n > 0 ? (I.cash0 + cr - cc) / ((i + 1) * n) : 0; });
+  const safePay = Math.max(0, Math.min(...safe)) * I.conv;
+  const minBal = Math.min(...bal), minM = bal.indexOf(minBal) + 1;
+  return { n, vetOn, R, rec, cost, pay, avail, bal, hOrd, hFix, hCap,
+    rev, varC, fixC, contrib, availPay, perPerson, payNeed, k, needW, needWk, capW: cap_w, peakGap,
+    safePay, minBal, minM, dd, gmU, kursU };
+}
+
+</script>
+<script>
+const P = {"common": {"target": 8000, "conv": 0.72, "cash0": 30000, "fix": 5000, "kons": 30, "vkons": 10, "gmYear": 4, "gmStart": 4, "gmEnd": 10, "gmLag": 2, "szk": 0.5, "szLag": 1, "kursN": 0, "kursM1": 3, "kursM2": 10, "ws": 0, "oBox": 0, "oOcc": 0.75, "oRate": 170, "oStart": 4, "oLag": 1, "oRentBox": 1200, "oFte": 0, "oFteCost": 7500, "oVar": 25, "oOther": 2000, "pk": 280, "pv": 420, "pg": 40000, "ps": 6000, "pc": 9000, "nc": 12, "pw": 500, "nw": 18, "tb": 0.08, "cc": 0.3, "cw": 0.35, "hk": 3.5, "hv": 3, "hg": 200, "hs": 32, "hc": 160, "hw": 24, "ho": 0.5, "pair": 0.5, "hadm": 12, "hsale": 20, "wk": 4.33, "days": 30.4, "persons": [{"on": 1, "h": 40, "vet": 0}, {"on": 1, "h": 40, "vet": 0}, {"on": 1, "h": 40, "vet": 1}]}, "presets": {"K1": {"kons": 30, "vkons": 10, "gmYear": 4, "gmStart": 4, "gmLag": 2, "szk": 0.5, "kursN": 0, "ws": 0, "oBox": 0, "oFte": 0}, "K2": {"kons": 15, "vkons": 6, "gmYear": 2, "gmStart": 4, "gmLag": 2, "szk": 0, "kursN": 0, "ws": 0, "oBox": 8, "oOcc": 0.75, "oStart": 4, "oFte": 2}, "K3": {"kons": 20, "vkons": 8, "gmYear": 0, "gmStart": 4, "gmLag": 2, "szk": 1.5, "kursN": 2, "ws": 1, "oBox": 0, "oFte": 0}}};
+const ROLES = ['Osoba 1 · behawiorystka','Osoba 2 · behawiorystka','Osoba 3 · lekarka weterynarii-behawiorystka'];
+const $ = s => document.querySelector(s);
+const el = (t,a={},...k)=>{const e=document.createElement(t);Object.entries(a).forEach(([x,y])=>x==='class'?e.className=y:x==='html'?e.innerHTML=y:e.setAttribute(x,y));k.forEach(c=>e.append(c));return e;};
+const zl = v => (v===null||isNaN(v)) ? '—' : Math.round(v).toLocaleString('pl-PL')+' zł';
+const d1 = v => (Math.round(v*10)/10).toLocaleString('pl-PL');
+const MON = ['sty','lut','mar','kwi','maj','cze','lip','sie','wrz','paź','lis','gru'];
+const osoby = n => n===1?'osoba':(n>=2&&n<=4?'osoby':'osób');
+function preset(k, over={}){ const I = JSON.parse(JSON.stringify(P.common)); Object.assign(I, JSON.parse(JSON.stringify(P.presets[k]||{})), over); return I; }
+
+/* ---------- możliwości ---------- */
+[['Konsultacje u właścicieli','płaci właściciel psa · ok. 280 zł'],['Medycyna behawioralna, leki','płaci właściciel · ok. 420 zł · tylko z lekarką w zespole'],
+ ['Kontrakty z gminami i schroniskami','płaci gmina (program art. 11a; „Mazowsze dla zwierząt” dokłada do 50%)'],['Mentoring i hospitacje w schroniskach','płaci schronisko lub gmina · ok. 6 000 zł za 2 dni'],
+ ['Ośrodek u partnera','płaci gmina, schronisko lub właściciel · ok. 150–190 zł za dobę'],['Akademia – kurs bezpiecznej pracy z psem agresywnym','płaci uczestniczka · ok. 9 000 zł'],
+ ['Warsztaty weekendowe','płacą uczestnicy · ok. 500 zł'],['Licencje dla innych miejsc','płacą schroniska i behawiorystki · po ok. 2 latach własnych wyników'],
+ ['Ekspertyzy dla gmin przy psach po pogryzieniu','płaci gmina · wzór: holenderski HondenCampus'],['Fundacja','darczyńcy; 1,5% podatku dopiero po 2 latach działalności']]
+ .forEach(([a,b])=>$('#chips').append(el('div',{class:'chip'},el('b',{},a),el('span',{},b))));
+
+/* ---------- kierunki ---------- */
+const DIRS = [
+ {k:'K1', c:'var(--k1)', name:'Zespół w terenie', what:'Jeździmy do właścicieli, do schronisk i do gmin. Bez własnego miejsca dla psów.',
+  week:[['Konsultacje u właścicieli (2)','Gmina A: diagnoza psów w schronisku','Konsultacje (2)','Gmina A: praca z psami','Raporty, rozmowy z gminami'],
+        ['Gmina B: praca z psami','Gmina A: diagnoza psów','Konsultacje (2)','Mentoring w schronisku','Raporty dla gmin'],
+        ['Konsultacje medyczne, leki','Gmina A: ocena zdrowia psów','Konsultacje medyczne','Superwizja przypadków zespołu','Własna praktyka']],
+  two:[[1,0],[1,1],[1,2],[3,0]],
+  resp:['Relacje z gminami, umowy, terminy','Standard pracy i bezpieczeństwo w terenie, mentoring','Ocena medyczna, leki, kwalifikacja psów'],
+  pay:['Właściciele psów – od razu po konsultacji','Gminy – po wykonaniu zadania; w przykładzie 2 miesiące później','Schroniska – mentoring, faktura 30 dni']},
+ {k:'K2', c:'var(--k2)', name:'Ośrodek u partnera', what:'Prowadzimy 8 boksów w cudzym schronisku. Psy są u nas na terapii, opiekunowie zapewniają codzienną opiekę.',
+  week:[['Ośrodek: plany terapii, sesje','Ośrodek: sesje','Ośrodek: sesje','Ośrodek: sesje','Konsultacje u właścicieli'],
+        ['Ośrodek: sesje','Ośrodek: sesje, szkolenie opiekunów','Konsultacje','Ośrodek: sesje','Ośrodek: dokumentacja, płatnicy'],
+        ['Ośrodek: przyjęcia, ocena medyczna','Konsultacje medyczne','Ośrodek: kontrola leczenia','Konsultacje medyczne','Własna praktyka']],
+  two:[[0,0],[0,1],[1,0],[1,1],[0,3],[1,3]],
+  resp:['Kwalifikacja psów i umowy z płatnikami','Opiekunowie, obiekt i bezpieczeństwo','Zdrowie psów, leki, decyzje medyczne'],
+  pay:['Gmina lub schronisko – za dobę pobytu psa (ok. 170 zł), co miesiąc z dołu','Czasem właściciel psa','Konsultacje jak w kierunku 1']},
+ {k:'K3', c:'var(--k3)', name:'Akademia i mentoring', what:'Uczymy innych bezpiecznej pracy z psami agresywnymi: kurs, warsztaty, mentoring w schroniskach, a później licencje.',
+  week:[['Kurs: moduł praktyczny z psami','Kurs: moduł praktyczny','Konsultacje','Mentoring w schronisku','Materiały kursu'],
+        ['Kurs: moduł praktyczny','Kurs: bezpieczeństwo, praca we dwie','Mentoring w schronisku','Mentoring w schronisku','Konsultacje'],
+        ['Kurs: moduł medyczny','Konsultacje medyczne','Konsultacje medyczne','Superwizja kursantek','Własna praktyka']],
+  two:[[0,0],[1,0],[0,1],[1,1]],
+  resp:['Program kursu i egzamin','Mentoring w schroniskach, standard bezpieczeństwa','Moduł medyczny, superwizja'],
+  pay:['Uczestniczki kursu – z góry (ok. 9 000 zł)','Uczestnicy warsztatów (ok. 500 zł)','Schroniska za mentoring','Później: licencje; granty (np. Erasmus+ jako partner)']}
+];
+const DAYS = ['Pon','Wt','Śr','Czw','Pt'];
+DIRS.forEach((d,i)=>{
+  const b = el('button',{style:'--c:'+d.c, class:i===0?'on':''}, `${i+1}. ${d.name}`); b.onclick=()=>{document.querySelectorAll('.ktabs button').forEach(x=>x.classList.remove('on'));b.classList.add('on');document.querySelectorAll('.kpanel').forEach((p,j)=>p.classList.toggle('on',j===i));};
+  $('#ktabs').append(b);
+  const p = el('div',{class:'kpanel'+(i===0?' on':''),style:'--c:'+d.c});
+  p.append(el('div',{class:'khead'}, el('h3',{}, d.name), el('p',{style:'margin:0'}, d.what)));
+  const t = el('table',{class:'week'}); const hr = el('tr',{}, el('th',{},'')); DAYS.forEach(x=>hr.append(el('th',{},x))); t.append(hr);
+  d.week.forEach((w,r)=>{ const tr=el('tr',{}, el('th',{},ROLES[r])); w.forEach((x,c)=>{ tr.append(el('td',{class: d.two.some(([rr,cc])=>rr===r&&cc===c)?'two':''},x)); }); t.append(tr); });
+  p.append(el('h3',{},'Jak wygląda tydzień'), el('div',{class:'scroll'},t), el('p',{class:'muted'},'Różowe pola: praca we dwie przy psie ze względów bezpieczeństwa.'));
+  const g = el('div',{class:'grid g2'});
+  const resp = el('div',{class:'card'}, el('h3',{},'Kto za co odpowiada')); const ul=el('ul',{}); d.resp.forEach((x,r)=>ul.append(el('li',{},el('b',{},ROLES[r]+': '),x))); resp.append(ul);
+  const pay = el('div',{class:'card'}, el('h3',{},'Kto płaci')); const ul2=el('ul',{class:'payers'}); d.pay.forEach(x=>ul2.append(el('li',{},x))); pay.append(ul2);
+  g.append(resp,pay); p.append(g);
+  p.append(el('h3',{style:'margin-top:16px'},'Przy jakiej skali się opłaca?'));
+  const sc = el('div',{class:'scale'});
+  [[[1,1,1],'we trzy'],[[1,1,0],'we dwie (bez lekarki)'],[[1,0,1],'we dwie (z lekarką)']].forEach(([on,lab])=>{
+    const I = preset(d.k); I.persons = I.persons.map((x,j)=>Object.assign({},x,{on:on[j]}));
+    const r = calc(I);
+    sc.append(el('div',{class:'card',style:'--c:'+d.c}, el('b',{},lab),
+      el('div',{},'Przy przykładowych zleceniach: ', el('span',{class:'big'}, zl(r.perPerson)), ' na rękę na osobę miesięcznie'),
+      el('div',{class:'muted'}, r.k===null?'Przy tych zleceniach nie spina się.':`Do ${zl(I.target)} na osobę potrzeba ${d1(r.k)}× tych zleceń.`)));
+  });
+  p.append(sc);
+  const go = el('button',{class:'btn',style:'margin-top:12px'},'Sprawdź ten kierunek w symulatorze →'); go.onclick=()=>{ load(preset(d.k)); $('#sprawdz').scrollIntoView({behavior:'smooth'}); };
+  p.append(go);
+  $('#kpanels').append(p);
+});
+
+/* ---------- każda swoją drogą ---------- */
+[['Jedna behawiorystka, własna praktyka',{kons:30,vkons:0,gmYear:1,szk:0.25,kursN:0,ws:0,oBox:0,oFte:0,fix:2500,persons:[{on:1,h:40,vet:0},{on:0,h:40,vet:0},{on:0,h:40,vet:1}]}],
+ ['Lekarka weterynarii-behawiorystka sama',{kons:0,vkons:40,gmYear:0,szk:0.25,kursN:0,ws:0,oBox:0,oFte:0,fix:2500,persons:[{on:0,h:40,vet:0},{on:0,h:40,vet:0},{on:1,h:30,vet:1}]}],
+ ['Dwie behawiorystki razem, lekarka współpracuje przy wybranych zleceniach',{kons:30,vkons:0,gmYear:3,szk:0.5,kursN:1,ws:0.5,oBox:0,oFte:0,persons:[{on:1,h:40,vet:0},{on:1,h:40,vet:0},{on:0,h:40,vet:1}]}]
+].forEach(([lab,over])=>{ const I=preset('K1',over); const r=calc(I);
+  const b=el('button',{class:'btn light'},'Sprawdź w symulatorze'); b.onclick=()=>{load(I);$('#sprawdz').scrollIntoView({behavior:'smooth'});};
+  $('#solo').append(el('div',{class:'card'}, el('h3',{},lab), el('div',{},el('span',{class:'big'},zl(r.perPerson)),' na rękę na osobę miesięcznie'),
+    el('p',{class:'muted'}, `${r.n} ${osoby(r.n)}, ${r.capW} godz. tygodniowo; zlecenia zajmują ok. ${d1(r.needW)} godz. tygodniowo. Najniższe saldo przy wypłacie ${zl(I.target)}: ${zl(r.minBal)}.`), b)); });
+
+/* ---------- symulator ---------- */
+let S = preset('K1');
+function stepper(val, step, on, min=0){ const i=el('input',{type:'number',step:String(step),min:String(min)}); i.value=val;
+  const set=v=>{i.value=Math.max(min,Math.round(v*100)/100); on(Number(i.value)); };
+  const m=el('button',{type:'button','aria-label':'mniej'},'−'); m.onclick=()=>set(Number(i.value)-step);
+  const p=el('button',{type:'button','aria-label':'więcej'},'+'); p.onclick=()=>set(Number(i.value)+step);
+  i.addEventListener('input',()=>{ if(i.value!=='') on(Math.max(min,Number(i.value))); }); return el('span',{class:'stepper'},m,i,p); }
+function rowF(label, key, step, unit, box, min=0, pct=false){ const v = pct? Math.round(S[key]*100): S[key];
+  box.append(el('div',{class:'row'}, el('label',{},label), stepper(v, step, x=>{ S[key]= pct? x/100 : x; update(); }, min), el('span',{class:'u'},unit))); }
+function selF(label, key, opts, box){ const s=el('select'); opts.forEach(([v,l])=>s.append(el('option',{value:String(v)},l))); s.value=String(S[key]); s.onchange=()=>{S[key]=Number(s.value);update();};
+  box.append(el('div',{class:'row'}, el('label',{},label), s)); }
+function load(I){ S = JSON.parse(JSON.stringify(I)); buildForm(); update(); }
+function buildForm(){
+  const pp=$('#ppl'); pp.innerHTML='';
+  S.persons.forEach((p,j)=>{ const cb=el('input',{type:'checkbox'}); cb.checked=!!p.on; cb.onchange=()=>{p.on=cb.checked?1:0; buildForm(); update();};
+    const box=el('div',{class:'prs'+(p.on?'':' off')}, el('label',{class:'nm'}, cb, ' ', ROLES[j]), stepper(p.h,1,x=>{p.h=x;update();}), el('span',{class:'muted'},'godz. tygodniowo'));
+    pp.append(box); });
+  const mo=$('#money'); mo.innerHTML='';
+  rowF('Docelowa kwota na rękę na osobę','target',500,'zł/mies.',mo);
+  rowF('Gotówka na start (wkład)','cash0',5000,'zł',mo);
+  rowF('Koszty stałe firmy','fix',500,'zł/mies.',mo);
+  const o=$('#orders'); o.innerHTML='';
+  rowF('Konsultacje behawioralne u właścicieli','kons',1,'na mies.',o);
+  rowF('Konsultacje medyczne (tylko z lekarką)','vkons',1,'na mies.',o);
+  rowF('Kontrakty z gminami i schroniskami','gmYear',1,'na rok',o);
+  rowF('Mentoring i szkolenia w schroniskach','szk',0.25,'na mies.',o);
+  rowF('Edycje kursu w roku (0–2)','kursN',1,'na rok',o);
+  rowF('Warsztaty weekendowe','ws',0.25,'na mies.',o);
+  const t=$('#timing'); t.innerHTML='';
+  selF('Pierwszy miesiąc pracy dla gmin','gmStart', MON.map((m,i)=>[i+1,m]), t);
+  rowF('Gmina płaci po … miesiącach od wykonania pracy','gmLag',1,'mies.',t);
+  rowF('Schronisko płaci za mentoring po','szLag',1,'mies.',t);
+  rowF('Płatnik ośrodka płaci po','oLag',1,'mies.',t);
+  const c=$('#center'); c.innerHTML='';
+  rowF('Liczba boksów (0 = bez ośrodka)','oBox',1,'boksy',c);
+  rowF('Obłożenie','oOcc',5,'%',c,0,true);
+  rowF('Stawka za dobę psa','oRate',10,'zł',c);
+  rowF('Etaty opiekunów','oFte',0.5,'etaty',c);
+  selF('Start ośrodka','oStart', MON.map((m,i)=>[i+1,m]), c);
+  const pr=$('#presets'); pr.innerHTML='';
+  DIRS.forEach(d=>{ const b=el('button',{},'Kierunek: '+d.name); b.onclick=()=>load(preset(d.k)); pr.append(b); });
+}
+function update(){
+  const r = calc(S);
+  $('#nPeople').textContent = r.n; $('#nPeopleTxt').textContent = osoby(r.n);
+  const box=$('#results'); box.innerHTML='';
+  if(r.n===0){ box.append(el('p',{},'Zaznacz co najmniej jedną osobę.')); return; }
+  box.append(el('h3',{style:'margin-top:0'},'1. Ile zostaje na wynagrodzenia'));
+  box.append(el('div',{class:'line'},'Przy tych zleceniach: ', el('span',{class:'big '+(r.perPerson>=S.target?'pos':'neg')}, zl(r.perPerson)), ' na rękę na osobę miesięcznie (średnio w roku).'));
+  box.append(el('div',{class:'muted'}, `Na wynagrodzenia zostaje ${zl(r.availPay)} rocznie: przychody ${zl(r.rev)} minus koszty ${zl(r.varC+r.fixC)}.`));
+  box.append(el('h3',{},`2. Ile zleceń potrzeba do ${zl(S.target)} na osobę`));
+  if(r.k===null) box.append(el('div',{class:'neg'},'Zlecenia nie pokrywają nawet kosztów zmiennych – zmień ceny albo rodzaj zleceń.'));
+  else { const k=r.k; box.append(el('div',{class:'line'}, k<=1 ? el('b',{class:'pos'},`Wystarczy ${Math.round(k*100)}% założonych zleceń.`) : el('b',{class:'neg'},`Potrzeba ${d1(k)}× więcej zleceń niż założone:`)));
+    const ul=el('ul',{class:'need'}); const add=(v,lab)=>{ if(v>0) ul.append(el('li',{}, `${d1(v*k)} ${lab}`)); };
+    add(S.kons,'konsultacji miesięcznie'); add(S.vkons*r.vetOn,'konsultacji medycznych miesięcznie'); add(S.gmYear,'kontraktów z gminami w roku'); add(S.szk,'mentoringów miesięcznie'); add(S.kursN,'edycji kursu w roku'); add(S.ws,'warsztatów miesięcznie');
+    if(S.oBox>0) ul.append(el('li',{class: S.oOcc*k>1?'neg':''}, `obłożenie ośrodka ${Math.round(S.oOcc*k*100)}%` + (S.oOcc*k>1?' – więcej niż 100%, potrzeba więcej boksów':'')));
+    box.append(ul); }
+  box.append(el('h3',{},'3. Czy starczy godzin'));
+  const cap=r.capW, need=r.needW, needK=r.needWk;
+  const mx=Math.max(cap,need,needK||0)||1;
+  box.append(el('div',{class:'line'}, `Zespół ma ${cap} godz. tygodniowo. Założone zlecenia zajmują ok. ${d1(need)} godz.`));
+  box.append(el('div',{class:'hours'}, el('span',{style:`width:${Math.min(need,cap)/mx*100}%;background:var(--teal)`}), el('span',{style:`width:${Math.max(0,cap-need)/mx*100}%;background:#cfe9d9`}), el('span',{style:`width:${Math.max(0,need-cap)/mx*100}%;background:#f4b6b6`})));
+  box.append(el('div',{class:'legend'}, el('span',{},el('i',{style:'background:var(--teal)'}),'zajęte zleceniami'), el('span',{},el('i',{style:'background:#cfe9d9'}),'wolne: psy, gminy, kurs'), el('span',{},el('i',{style:'background:#f4b6b6'}),'brakuje')));
+  if(needK!==null) box.append(el('div',{class: needK>cap?'neg':'pos'}, needK>cap ? `Przy zleceniach na docelową kwotę potrzeba ${d1(needK)} godz. tygodniowo – brakuje ${d1(needK-cap)}.` : `Przy zleceniach na docelową kwotę potrzeba ${d1(needK)} godz. tygodniowo – mieści się.`));
+  if(r.peakGap>0.5) box.append(el('div',{class:'muted'}, `W najbardziej zajętym miesiącu brakuje ${d1(r.peakGap)} godz. tygodniowo.`));
+  box.append(el('h3',{},'4. Czy gotówka pokryje wypłaty'));
+  box.append(el('div',{class:'line'}, 'Najniższe saldo po wypłatach: ', el('b',{class:r.minBal<0?'neg':'pos'}, zl(r.minBal)), ` (${MON[r.minM-1]}).`));
+  box.append(el('div',{class:'line'}, 'Bezpieczna wypłata od stycznia, żeby saldo nie spadło pod zero: ', el('b',{}, zl(r.safePay)), ' na rękę na osobę.'));
+  box.append(chart(r));
+  const tb=el('table',{class:'numtab'}); tb.append(el('tr',{},el('th',{},'Mies.'),el('th',{},'Gotówka przed wypłatą'),el('th',{},'Planowane wypłaty'),el('th',{},'Saldo')));
+  r.avail.forEach((a,i)=>tb.append(el('tr',{},el('td',{},MON[i]),el('td',{},zl(a)),el('td',{},zl(r.pay[i])),el('td',{class:r.bal[i]<0?'neg':''},zl(r.bal[i])))));
+  box.append(el('details',{}, el('summary',{},'Pokaż liczby miesiąc po miesiącu'), tb));
+}
+function chart(r){
+  const W=380,H=190,pl=6,pr=6,pt=12,pb=24; const vals=[...r.avail,...r.pay,0]; const mx=Math.max(...vals), mn=Math.min(...vals); const rg=(mx-mn)||1;
+  const y=v=>pt+(mx-v)*(H-pt-pb)/rg; const bw=(W-pl-pr)/12;
+  let s=`<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Gotówka przed wypłatą i planowane wypłaty w każdym miesiącu">`;
+  s+=`<line x1="${pl}" x2="${W-pr}" y1="${y(0)}" y2="${y(0)}" stroke="#999"/><text x="${W-pr}" y="${y(0)-3}" font-size="10" text-anchor="end" fill="#666">0 zł</text>`;
+  r.avail.forEach((a,i)=>{ const x=pl+i*bw; const short=a<r.pay[i];
+    const y1=Math.min(y(a),y(0)), h1=Math.abs(y(a)-y(0));
+    s+=`<rect x="${x+2}" y="${y1}" width="${bw/2-3}" height="${h1}" fill="${a<0?'#c62828':'#0b8f7d'}"/>`;
+    s+=`<rect x="${x+bw/2}" y="${y(r.pay[i])}" width="${bw/2-3}" height="${y(0)-y(r.pay[i])}" fill="#d1127b" opacity="${short?1:.45}"/>`;
+    s+=`<text x="${x+bw/2}" y="${H-8}" font-size="10" text-anchor="middle" fill="#666">${MON[i]}</text>`; });
+  s+='</svg>';
+  return el('div',{}, el('div',{class:'legend'}, el('span',{},el('i',{style:'background:#0b8f7d'}),'gotówka przed wypłatą'), el('span',{},el('i',{style:'background:#d1127b'}),'planowane wypłaty (mocny kolor: gotówki brakuje)')), el('div',{html:s}));
+}
+buildForm(); update();
+
+/* ---------- 90 dni ---------- */
+[['Jedna gmina w „Mazowszu dla zwierząt” 2027','Rozmowa z 2–3 gminami do końca stycznia; gmina składa wniosek w lutym, my jesteśmy wykonawcą. Sprawdza kierunek 1 bez zakładania czegokolwiek.'],
+ ['Pilotaż mentoringu w jednym schronisku','Dwa dni pracy z zespołem innego schroniska za opłatą. Sprawdza, czy ktoś zapłaci za wasz standard bezpieczeństwa.'],
+ ['Przedsprzedaż kursu','Lista zainteresowanych i zaliczki od 8 osób. Bez zaliczek – nie startujemy. Najpierw opinia prawna o tym, co wolno pokazać z Palucha.'],
+ ['Rozmowa z partnerem o 4–8 boksach','Jedno schronisko i jeden płatnik za dobę na piśmie, zanim cokolwiek podpiszemy.'],
+ ['Wspólna marka, osobne praktyki','Każda pracuje na siebie, raz w miesiącu wspólna superwizja i wspólne zlecenia, gdy się pojawią. Ocena po 90 dniach.'],
+ ['Każda swoją drogą','Kończymy wspólną pracę w dobrych relacjach i ustalamy, jak dzielimy markę i dorobek Żółtych Boksów.']]
+ .forEach(([t,d],i)=>{ const r=el('input',{type:'radio',name:'trial'}); r.onchange=()=>{ $('#chosen').style.display='block'; $('#chosenTitle').textContent='Wybrałyście: '+t; };
+   $('#trials').append(el('label',{class:'card trial'}, r, el('div',{}, el('b',{},t), el('div',{class:'muted'},d)))); });
+</script>
+</body>
+</html>
