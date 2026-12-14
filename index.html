@@ -1,0 +1,479 @@
+<meta charset="utf-8">
+<title>Kierunki Żółtych Boksów</title>
+<meta name="claude:search" content="Wewnętrzna strona do wspólnej rozmowy o przyszłości programu rehabilitacji behawioralnej psów Żółte Boksy. Pokazuje pięć strategicznych opcji z plusami, minusami, potrzebnym personelem i pieniędzmi, kalkulator ośrodka, model akademii na pięć lat, mapy Polski, Europy i okolic Warszawy. Kolorowy, żółto-fuksjowy raport ze scenariuszami, podobny do strategicznego memo z wykresami.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work memo for three founders, warm, decisive
+   IDEA the yellow-painted kennel row at Paluch: options drawn as kennels you can step into
+   PICTURE five option columns with bars for people, capital and yearly income, verdict on the recommended path
+   COLOUR sunny yellow ground band, fuchsia lead mark, teal / cobalt / orange working colours, kraft neutral
+   TYPE Archivo 800 + Inter
+   LAYOUT laptop: title row with logos, option columns full width under it; phone: title, then option cards stacked */
+:root{color-scheme:light dark;--bg:light-dark(#fffdf7,#16130f);--ink:light-dark(#1d1a14,#f5efe3);--mute:light-dark(#5d564a,#b9b0a0);--line:light-dark(#e6dcc8,#3a3328);--paper:light-dark(#f6ecd9,#241f18);--sun:#ffc21a;--sunk:#1d1a14;--fu:light-dark(#d1127b,#ff4fa8);--teal:light-dark(#0b8f7d,#3fd1bb);--cob:light-dark(#2f49d1,#8ea0ff);--ora:light-dark(#e86a12,#ff9a4d);--card:light-dark(#ffffff,#1f1b16)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;letter-spacing:-.02em;line-height:1.08;margin:0}
+h1{font-size:clamp(32px,4.6vw,54px);font-weight:800}
+h2{font-size:clamp(26px,3vw,36px);font-weight:800;margin-bottom:10px}
+h3{font-size:19px;font-weight:700}
+p{margin:.4em 0 .8em;max-width:70ch}
+.band{padding-block:clamp(28px,4vw,60px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.hero{background:var(--sun);color:var(--sunk);margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 2.4rem)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:22px}
+.brand{display:flex;align-items:center;gap:12px;font:700 18px Archivo,sans-serif}
+.lead{font-size:18px;max-width:62ch;margin:12px 0 0}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;margin-top:14px}
+.est{border-bottom:2px dotted currentColor}
+.opts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:26px}
+.opt{background:#fffdf7;color:#1d1a14;border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:8px;border:2px solid #1d1a14;position:relative}
+.opt.rec{box-shadow:0 0 0 4px #d1127b}
+.opt .tag{position:absolute;top:-12px;left:12px;background:#d1127b;color:#fff;font:600 12px Inter;padding:3px 8px;border-radius:99px}
+.opt h3{font-size:17px}
+.opt .k{font-size:13px;color:#5d564a}
+.kv{margin:0;display:grid;gap:2px;font-size:13.5px}.kv dt{font-weight:600;margin-top:6px;color:#5d564a;font-size:12.5px}.kv dd{margin:0}.kv dd.est{border-bottom:0}
+.meter{display:grid;grid-template-columns:4.6em minmax(0,1fr);gap:2px 8px;align-items:center;font-size:13px}
+.meter span:last-child{grid-column:2;font-size:12.5px;white-space:normal}
+.meter i{display:block;height:10px;border-radius:5px;background:#eee3cc}
+.meter b{display:block;height:100%;border-radius:5px}
+.meter span{white-space:nowrap;font-variant-numeric:tabular-nums}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(18px,3vw,40px);align-items:start}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.fig{position:relative;min-height:340px;overflow:hidden}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font:13px Inter,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--card);stroke-width:4px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;font-size:13px;color:var(--mute)}
+.pc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;font-size:14px}
+.pc ul{margin:4px 0 0;padding-left:18px}
+.plus h4{color:var(--teal)}.minus h4{color:var(--fu)}
+h4{margin:0;font:600 14px Inter}
+.kill{background:var(--paper);border-radius:10px;padding:10px 12px;font-size:14px;margin-top:8px}
+.ctrl{display:grid;gap:14px}
+.ctrl label{display:grid;grid-template-columns:1fr auto;gap:4px 12px;font-size:14px;align-items:center}
+.ctrl output{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+input[type=range]{grid-column:1/-1;width:100%;accent-color:var(--fu);height:30px}
+.seg{display:inline-flex;border:2px solid var(--ink);border-radius:99px;overflow:hidden;flex-wrap:wrap}
+.seg button{font:600 14px Inter;background:transparent;color:var(--ink);border:0;padding:8px 14px;min-height:40px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.big{font:800 clamp(24px,2.6vw,34px)/1.05 Archivo,sans-serif;font-variant-numeric:tabular-nums}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:12px;margin:12px 0}
+.stat{background:var(--paper);border-radius:12px;padding:12px}
+.stat small{display:block;font-size:13px;color:var(--mute)}
+.bars{display:grid;gap:10px}
+.bar{display:grid;grid-template-columns:minmax(8em,13em) minmax(0,1fr) max-content;gap:10px;align-items:center;font-size:14px}
+.bar i{height:22px;background:var(--paper);border-radius:6px;display:block}
+.bar b{display:block;height:100%;border-radius:6px}
+.bar span{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.rate{display:grid;grid-template-columns:minmax(9em,16em) minmax(0,1fr) 7em;gap:10px;align-items:center;font-size:14px}
+.light{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.path{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:14px}
+.step{padding:14px;border-top:8px solid;position:relative}
+.step small{display:block;color:var(--mute);font-size:13px}
+.note{font-size:13px;color:var(--mute)}
+.pink{background:color-mix(in srgb,var(--fu) 12%,var(--bg))}
+details summary{cursor:pointer;font-weight:600}
+a{color:var(--cob)}
+@media(max-width:980px){.opts{grid-template-columns:repeat(2,minmax(0,1fr))}.path{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.grid2{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.rate{grid-template-columns:minmax(0,1fr) 6.5em;gap:4px 10px}.rate>span{grid-column:1/-1}.opts{grid-template-columns:minmax(0,1fr)}.pc{grid-template-columns:minmax(0,1fr)}.bar{grid-template-columns:minmax(0,1fr) max-content;font-size:13px}.bar i{grid-column:1/-1;grid-row:2}.path{grid-template-columns:minmax(0,1fr)}table{font-size:13px}th,td{padding:6px 4px}.top{flex-wrap:wrap}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<section class="band hero">
+ <div class="wrap">
+  <div class="top">
+   <div class="brand">
+    <img src="data:image/png;base64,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" alt="Znak Żółte Boksy: pies wychodzący z żółtego boksu" width="64" height="58" style="background:#fff;border-radius:12px;padding:5px;width:64px;height:auto">
+    Żółte Boksy
+   </div>
+   <span style="font:600 14px Inter;color:#1d1a14">Fundacja · Akademia</span>
+  </div>
+  <h1>A co gdybyśmy zbudowały Żółte Boksy po swojemu?</h1>
+  <p class="lead">Pięć możliwych dróg i jedna okazja, bez przesądzania. Przy każdej: co zyskujemy, co to za sobą pociąga, ilu ludzi i pieniędzy wymaga i gdzie jest haczyk. Dobry start może być lekki i rosnąć razem z wynikami.</p>
+  <div class="legend"><span>Liczba zwykła = z dokumentów</span><span>≈ przed liczbą albo <span class="est">kropkowane podkreślenie</span> = szacunek</span><span>Stan na 14.12.2026</span></div>
+  <div class="opts" id="opts"></div>
+ </div>
+</section>
+
+
+<section class="band">
+ <div class="wrap grid2" style="align-items:center">
+  <div>
+   <h2>A co gdyby to był najpiękniejszy rok Joli?</h2>
+   <p>Jola stworzyła Żółte Boksy w 2014 roku. Zaczynała sama, dwa razy po cztery godziny w tygodniu, z sześcioma pomalowanymi na żółto boksami i około dwustoma psami, które nie wychodziły na spacery. Planowała zostać na Paluchu jeszcze rok.</p>
+   <p>Ten rok może być czymś więcej niż ostatnim rokiem pracy: rokiem, w którym jej metoda dostaje własną nazwę, własny dom i program, który uczy następnych behawiorystów. Potem Jola może zwolnić tempo i dalej czuwać nad całością jako członkini władz fundacji, bez codziennych dyżurów.</p>
+  </div>
+  <div class="panel" style="border-left:6px solid var(--fu)">
+   <h3>Co Jola zostawia po sobie</h3>
+   <ul style="margin:8px 0 0;padding-left:20px">
+    <li>Opisaną metodę z jej nazwiskiem jako autorki</li>
+    <li>Fundację, w której władzach może zasiadać tak długo, jak zechce</li>
+    <li>Pierwszych certyfikowanych behawiorystów wyszkolonych według jej standardu</li>
+    <li>Psy, które dzięki temu nie trafią do boksu na lata</li>
+   </ul>
+   <p class="note" style="margin-top:10px">Jako lekarka weterynarii Jola sprawia też, że zespół jest kompletny: behawiorystki i weterynarz w jednym miejscu.</p>
+  </div>
+ </div>
+</section>
+<section class="band" style="background:var(--paper)">
+ <div class="wrap">
+  <h2>A co, gdyby przejście trwało kilka miesięcy?</h2>
+  <p>Dwa sposoby na pierwsze miesiące 2027 roku: spokojne przejście albo nowy start od 1 stycznia.</p>
+  <div class="grid2" id="exits"></div>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap">
+  <h2>A co gdyby psy dostały nowe miejsce?</h2>
+  <p>Opcje 1 i 2 to wybór na najbliższe miesiące. Opcje 3 i 4 dotyczą miejsca dla psów. Opcja 5 to warstwa, którą można dołożyć do każdej z nich.</p>
+  <div id="detail" class="grid2"></div>
+ </div>
+</section>
+
+
+<section class="band" style="background:var(--paper)">
+ <div class="wrap">
+  <h2>A co gdyby pojawiła się okazja?</h2>
+  <p>W lesie w Czaplinku (gm. Góra Kalwaria), <span class="est">około 30 km</span> od Warszawy, działa prywatne schronisko „Na 4 Łapy” (Prima-Vet). W 2025 roku było wystawione na sprzedaż za 2 mln zł. Szczegółowe sprawdzenie z grudnia 2026 pokazało, że <b>to nie jest gotowa okazja, tylko temat do zbadania</b>: teren jest mały, rozbudowa zablokowana, a aktualnej oferty brak. Jest za to konkretne okno czasowe i ciekawszy trop obok.</p>
+  <div class="stats" style="margin-top:14px">
+   <div class="stat"><small>Powierzchnia</small><span class="big">0,79 ha</span><small>dwa wąskie pasy, około 11 małych budynków</small></div>
+   <div class="stat"><small>Ostatnia cena</small><span class="big">2 mln zł</span><small>sierpień 2025, w 2026 brak ogłoszeń</small></div>
+   <div class="stat"><small>Koniec umowy gminy</small><span class="big est">IV 2027</span><small>32 400 zł miesięcznie, 1 oferta</small></div>
+   <div class="stat"><small>Ocena</small><span class="big" style="color:var(--fu)">do zbadania</span><small>ani okazja, ani do skreślenia</small></div>
+  </div>
+  <div class="grid2" style="margin-top:6px">
+   <div class="panel">
+    <h3>Mocne strony i haczyki</h3>
+    <div class="pc" style="margin-top:8px"><div class="plus"><h4>Korzyści</h4><ul>
+     <li>Działa i ma wpis weterynaryjny</li>
+     <li>Najbliższy dom około 430 m, ujęcie wody 2,8 km</li>
+     <li>Dojazd z drogi krajowej nr 50</li>
+     <li>Poza parkiem krajobrazowym i Naturą 2000</li>
+     <li>Gmina deklarowała chęć wspólnego zakupu</li></ul></div>
+     <div class="minus"><h4>Konsekwencje</h4><ul>
+     <li>Brak aktualnej oferty i ceny</li>
+     <li>Brak planu miejscowego, a plan ogólny nieuchwalony: nowe budynki praktycznie zablokowane</li>
+     <li>Nieznany stan prawny i techniczny budynków</li>
+     <li>Nowy operator potrzebuje własnego wpisu i kontroli weterynaryjnej</li>
+     <li>W pakiecie dożywotnia opieka nad 70–80 zwierzętami z wielu gmin</li></ul></div></div>
+    <div class="kill"><b>Wniosek:</b> 0,79 ha to za mało na leśny ośrodek rehabilitacji. Teren nadaje się raczej na bazę albo kwarantannę, chyba że gmina dołoży sąsiednie grunty.</div>
+   </div>
+   <div class="panel">
+    <h3>Trzy sposoby wejścia</h3>
+    <div class="scroll"><table>
+     <thead><tr><th>Sposób</th><th>Korzyści</th><th>Konsekwencje</th></tr></thead>
+     <tbody>
+      <tr><td><b>A. Gminy kupują, my dzierżawimy skrzydło</b></td><td>Bez kapitału; sprawdzony wzór: w Gaju koło Śremu 8 gmin finansuje fundację, w 2026 roku 1,17 mln zł</td><td>Decyzje rad gmin; dzierżawa na ponad 3 lata wymaga zgody rady</td></tr>
+      <tr><td><b>B. Skrzydło Żółtych Boksów w nowym schronisku międzygminnym</b></td><td>Burmistrz Konstancina proponuje gminom budowę nowego schroniska. Można od początku zaprojektować w nim część dla psów agresywnych</td><td>Budowa to lata; trzeba wejść w rozmowy, zanim powstanie projekt</td></tr>
+      <tr><td><b>C. Fundacja kupuje obiekt</b></td><td>Pełna kontrola</td><td>2 mln zł i prowadzenie schroniska dla 70–80 zwierząt, czyli pełna odpowiedzialność za cały obiekt od pierwszego dnia</td></tr>
+     </tbody></table></div>
+    <p class="note" style="margin-top:10px"><b>Okno:</b> umowa Góry Kalwarii z obecnym operatorem kończy się <span class="est">około 30.04.2027</span>. Wiosną gmina będzie szukać rozwiązania, więc to naturalny moment na rozmowę. Najpierw trzeba uzyskać księgę wieczystą, aktualną ofertę i stan prawny budynków.</p>
+   </div>
+  </div>
+  <p class="note">Źródła: due diligence z 14.12.2026 (rejestry gruntów i planowania GUGiK, GDOŚ, BZP 2026/BZP 00443257, uchwały gmin, TOK FM 3.08.2025, Przegląd Piaseczyński 2025–2026). To nie jest opinia prawna.</p>
+ </div>
+</section>
+<section class="band pink">
+ <div class="wrap">
+  <h2>A co gdybyśmy policzyły ośrodek?</h2>
+  <p>Dwa przykłady obok siebie, bez suwaków. Najważniejsza jest ostatnia liczba w każdej karcie: ile ktoś musi płacić za każdy dzień pobytu psa, żeby ośrodek wyszedł na zero. Pod spodem porównanie z tym, ile płaci się dziś.</p>
+  <div class="grid2" style="margin-top:14px">
+   <div class="panel" style="border-top:6px solid var(--ora)">
+    <h3>8 boksów w cudzym schronisku</h3>
+    <p class="note">Gospodarz karmi i sprząta, my prowadzimy rehabilitację</p>
+    <div class="scroll"><table><tbody>
+     <tr><td>Psów rocznie</td><td class="est">≈ 26 (średnio 96 dni pracy z psem)</td></tr>
+     <tr><td>Kogo potrzeba</td><td class="est">2 behawiorystki + ¼ etatu na organizację</td></tr>
+     <tr><td>Koszt roczny</td><td class="est">≈ 300 tys. zł</td></tr>
+     <tr><td><b>Potrzebna stawka za dzień pobytu psa</b></td><td><span class="big est">≈ 121 zł</span></td></tr>
+    </tbody></table></div>
+    <p class="note" style="margin-top:8px">Mieści się w tym, ile Paluch płaci dziś za pracę behawioralną: <span class="est">≈ 96–151 zł</span> za boks na dzień.</p>
+   </div>
+   <div class="panel" style="border-top:6px solid var(--fu)">
+    <h3>Własne miejsce na 15 psów</h3>
+    <p class="note">Wszystko po naszej stronie: opieka, karma, leczenie, budynek</p>
+    <div class="scroll"><table><tbody>
+     <tr><td>Psów rocznie</td><td class="est">≈ 48</td></tr>
+     <tr><td>Kogo potrzeba</td><td class="est">≈ 2,5 behawiorystki, 2–3 opiekunów, ½ etatu organizacji; Jola jako weterynarz</td></tr>
+     <tr><td>Koszt roczny</td><td class="est">≈ 870–890 tys. zł</td></tr>
+     <tr><td><b>Potrzebna stawka za dzień pobytu psa</b></td><td><span class="big est">≈ 190 zł</span></td></tr>
+    </tbody></table></div>
+    <p class="note" style="margin-top:8px">Więcej niż płaci dziś Paluch, więc bez grantów i darczyńców się nie spina.</p>
+   </div>
+  </div>
+  <div class="panel" style="margin-top:16px">
+   <h3>Ile kosztuje jeden dzień pobytu psa: porównanie</h3>
+   <p class="note">Kreska to przedział, kropka to wartość dla naszego ośrodka. Skala od 0 do 220 zł za dzień.</p>
+   <div id="rates" style="display:grid;gap:12px;margin-top:10px"></div>
+  </div>
+  <details class="note" style="margin-top:12px"><summary>Skąd te liczby</summary>
+   <p>Obłożenie 85%. Około 300 godzin pracy behawioralnej rocznie na jedno miejsce, czyli tyle, ile Paluch zamawia na 6–8 boksów. Etat to około 1 700 godzin w roku, koszt etatu z narzutami 10 000 zł miesięcznie. Minimum dwie behawiorystki, żeby pokryć 7 dni w tygodniu. We własnym miejscu dochodzą opiekunowie, karma, leczenie i media (15 zł za psa za dzień) oraz koszty stałe 120 tys. zł rocznie. To szacunki do sprawdzenia z doświadczeniem zespołu.</p></details>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap grid2">
+  <div>
+   <h2>A skąd wziąć na to pieniądze?</h2>
+   <p>Dziś gmina płaci schronisku raz, za przyjęcie psa. Rehabilitacja trwa miesiącami, więc ośrodek musi mieć kilka źródeł naraz.</p>
+   <div class="stats">
+    <div class="stat"><small>Gmina płaci schronisku jednorazowo za psa</small><span class="big">3–3,7 tys. zł</span></div>
+    <div class="stat"><small>Pół roku pracy z psem w ośrodku</small><span class="big est">≈ 17–27 tys. zł</span></div>
+   </div>
+   <h3 style="margin-top:14px">Przykład: skąd 300 tys. zł na 8 boksów rocznie</h3>
+   <div id="mix" style="display:flex;height:34px;border-radius:8px;overflow:hidden;margin:10px 0 8px"></div>
+   <div id="mixL" style="display:grid;gap:6px;font-size:14px"></div>
+   <p class="note" style="margin-top:10px">To przykład, nie prognoza. Źródła stawek: umowa Milanówka, przetarg Serocka, przetargi Palucha.</p>
+  </div>
+  <div class="panel">
+   <h3>Skąd pieniądze, po kolei</h3>
+   <div class="scroll"><table>
+    <thead><tr><th>Źródło</th><th>Kwota</th><th>Od kiedy</th></tr></thead>
+    <tbody>
+     <tr><td>Mały grant gminy bez konkursu (art. 19a)</td><td>do 20 000 zł na 90 dni</td><td>od razu po rejestracji</td></tr>
+     <tr><td>Kursy i warsztaty</td><td><span class="est">≈ 100 tys. zł</span> w 1. roku</td><td>od razu</td></tr>
+     <tr><td>Konkursy ofert gmin</td><td>np. 50 000 zł (Wiązowna, 2026)</td><td>od kolejnego naboru</td></tr>
+     <tr><td>NIW NOWEFIO</td><td>100–300 tys. zł</td><td>nabór roczny</td></tr>
+     <tr><td>Porozumienie gmin ze stawką za dobę</td><td>wzór: 30 zł za dobę (Będzino–Koszalin)</td><td>po pilotażu</td></tr>
+     <tr><td>1,5% podatku</td><td>Przyjaciele Palucha: 2,53 mln zł</td><td>po 2 latach (status OPP)</td></tr>
+    </tbody></table></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" style="background:var(--paper)">
+ <div class="wrap">
+  <div class="grid2" style="align-items:end">
+   <div><h2>A co gdyby wiedza zarabiała sama?</h2>
+   <p>Akademia i licencje przez pięć lat, w trzech scenariuszach. Przychody z kursów certyfikacyjnych, warsztatów i licencji dla innych schronisk, a obok koszt prowadzenia. Kwota nad wykresem to wynik narastająco.</p></div>
+   <div class="seg" role="group" aria-label="Scenariusz" id="scen"></div>
+  </div>
+  <div class="panel" style="margin-top:14px"><div class="fig" id="acad"></div>
+   <p class="note">Wszystkie liczby to <span class="est">szacunki</span> modelu (kurs 6–12 tys. zł, licencja roczna 12–36 tys. zł). Polski konkurent: kurs „Behawiorysta w Schronisku” za 9 000 zł. Żaden znany program na świecie nie utrzymuje się z opłat licencyjnych schronisk. Płacą kursanci, a programy dla całych schronisk finansują granty.</p></div>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap">
+  <h2>A co, jeśli to rzadkość na skalę Europy?</h2>
+  <div class="grid2">
+   <div class="panel"><div class="fig" id="matrix" style="min-height:380px"></div><p class="note">Pozycje orientacyjne, na podstawie opisów programów. ASPCA wprost wyklucza psy z agresją ofensywną.</p></div>
+   <div class="panel">
+    <h3>Psy w polskich schroniskach, 2025</h3>
+    <div class="fig" id="pie" style="min-height:300px"></div>
+    <p class="note">70 227 psów przeszło przez 235 schronisk. W 2015 roku było ich 109 908, czyli o 36% więcej. Źródło: raport Głównego Lekarza Weterynarii 2025. Liczba urodzeń spadła w tym czasie o 36%, a liczba psów w domach wzrosła o około 9% (GUS, FEDIAF), ale to korelacja, a nie dowód, że psy zastępują dzieci.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band" style="background:var(--paper)">
+ <div class="wrap">
+  <h2>A gdzie mogłoby to być?</h2>
+  <div class="grid2">
+   <div class="panel"><h3>Partnerzy w promieniu 50 km</h3><div class="fig" id="mapW" style="min-height:400px"></div><p class="note">Położenia przybliżone, Wisła schematycznie. Kółko pokazuje budżet gminy na schronisko w 2026 r. Czaplinek: małe schronisko w lesie (0,79 ha), do zbadania.</p></div>
+   <div class="panel"><h3>Polska i rynki zagraniczne</h3><div class="seg" role="group" aria-label="Mapa" style="margin-bottom:8px"><button id="vPL" aria-pressed="true">Polska</button><button id="vEU" aria-pressed="false">Europa</button></div><div class="fig" id="mapPE" style="min-height:360px"></div><p class="note" id="mapNote"></p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap grid2">
+  <div>
+   <h2>A co z nazwą i marką?</h2>
+   <div class="scroll"><table>
+    <thead><tr><th>Element</th><th>Ochrona</th><th>Ocena</th></tr></thead>
+    <tbody>
+     <tr><td>Nazwa i logo</td><td>Znak towarowy, około 1 930 zł za 3 klasy na 10 lat</td><td><span class="light" style="background:#ffc21a"></span>Warunkowo: schronisko używa nazwy oficjalnie, potrzebne porozumienie z miastem</td></tr>
+     <tr><td>Podręcznik, kurs, formularze</td><td>Prawo autorskie, bez opłat</td><td><span class="light" style="background:#0b8f7d"></span>Tak</td></tr>
+     <tr><td>Metoda pracy</td><td>Patent</td><td><span class="light" style="background:#d1127b"></span>Nie: metody terapii zwierząt są wyłączone</td></tr>
+     <tr><td>Certyfikat dla behawiorystów</td><td>Znak gwarancyjny</td><td><span class="light" style="background:#ffc21a"></span>Tylko przez niezależny podmiot</td></tr>
+     <tr><td>Dane o wynikach z Palucha</td><td>Umowa o poufności</td><td><span class="light" style="background:#d1127b"></span>Zablokowane bez zgody schroniska</td></tr>
+    </tbody></table></div>
+  </div>
+  <div class="panel">
+   <h3>Jak opowiadać o programie</h3>
+   <p>Nie „jedyne na świecie”, tylko <b>„jeden z nielicznych programów w Europie, który od 2014 roku przywraca do adopcji psy agresywne, a nie tylko lękowe”</b>. Za granicą prawo samo tworzy popyt w Hiszpanii (ustawa 7/2023 zakazuje usypiania psów, których zachowanie da się skorygować) i we Włoszech (model „no kill”).</p>
+   <p>Najsłabszy punkt to brak opublikowanych wyników: ile psów, ile miesięcy pracy, ile adopcji i zwrotów. Bez nich nie ma ani rozmowy z gminą, ani licencji.</p>
+  </div>
+ </div>
+</section>
+
+
+<section class="band" style="background:var(--paper)">
+ <div class="wrap">
+  <h2>A co gdybyśmy zastrzegły markę od razu?</h2>
+  <p>Domeny zolteboksy.pl i fundacjazolteboksy.pl są już nasze. Kolejnym krokiem może być zgłoszenie znaku w Urzędzie Patentowym. Zgłoszenie daje datę pierwszeństwa, a liczy się kolejność. Najbezpieczniej zgłosić <b>znak słowno-graficzny z nowym logo</b> (pies wychodzący z żółtego boksu): rysunek jest nasz od początku, co osłabia zarzut opisowości nazwy. Opłaty urzędowe to około 1 930 zł za 3 klasy na 10 lat: szkolenia (41), opieka nad zwierzętami (44) i publikacje (16).</p>
+  <div class="scroll panel" style="margin-top:12px"><table>
+   <thead><tr><th>Gdzie ulokować prawa</th><th>Korzyści</th><th>Konsekwencje</th></tr></thead>
+   <tbody>
+    <tr><td><b>Teraz: trzy fundatorki wspólnie</b>, z pisemną umową o wspólności</td><td>Można zgłosić od ręki, zanim powstanie fundacja czy spółka; prawa zostają przy autorkach</td><td>Każda decyzja o znaku wymaga zgody trzech osób; potrzebna umowa na wypadek odejścia jednej z nich</td></tr>
+    <tr><td><b>Docelowo: spółka fundatorek</b> (wniesienie znaku aportem)</td><td>Spółka udziela licencji fundacji i innym schroniskom i zarabia na nich; wartość marki rośnie w udziałach</td><td>Licencja dla fundacji musi być bezpłatna albo rynkowa i spisana, żeby nie podważyć statusu OPP</td></tr>
+    <tr><td>Alternatywa: fundacja</td><td>Prosto przy grantach i darczyńcach</td><td>Majątek fundacji nie należy do fundatorek; zysk z licencji zostaje w fundacji</td></tr>
+   </tbody></table></div>
+  <p class="note" style="margin-top:10px">Haczyk: zgłoszenie jest publikowane w biuletynie Urzędu Patentowego, więc plan przestaje być tajemnicą, a miasto może wtedy złożyć sprzeciw, bo schronisko używa nazwy od lat. Dlatego warto, żeby rzecznik patentowy najpierw ocenił to ryzyko i klasy, a nazwa była w zgłoszeniu połączona z naszym logo.</p>
+ </div>
+</section>
+<section class="band hero" style="margin-top:0;padding-top:clamp(28px,4vw,60px)">
+ <div class="wrap">
+  <h2>Jedna możliwa ścieżka i pytania na wspólną rozmowę</h2>
+  <div class="path" id="path"></div>
+  <div class="grid2" style="margin-top:24px">
+   <div><h3>Pytania do omówienia razem</h3>
+    <ol><li>Okres przejściowy z Paluchem czy czyste wyjście od 1 stycznia?</li><li>Czy fundacja zakładana przez trzy fundatorki rusza w styczniu?</li><li>Czy w ciągu roku szukamy schroniska-partnera na 6–10 miejsc, czy od razu myślimy o własnym miejscu?</li></ol></div>
+   <div><h3>Co mogłoby nas zatrzymać</h3>
+    <ul><li>Ktoś inny podpisze z Paluchem umowę na 2027 rok</li><li>Miasto nie zgadza się na wspólne ustalenia w sprawie nazwy</li><li>W ciągu 12 miesięcy brak schroniska-partnera albo gminy płacącej stawkę za dobę</li><li>Brak danych o wynikach do pokazania gminom</li></ul></div>
+  </div>
+ </div>
+</section>
+
+<section class="band"><div class="wrap note">
+ <p>Źródła: dokumenty przetargów Schroniska na Paluchu 2024–2027; raport Głównego Lekarza Weterynarii 2025; uchwały gmin z art. 11a (2026); Collins i in. 2022 (ASPCA); research rynku, praw i gmin z 14.12.2026. Liczby oznaczone kropkami to szacunki.</p>
+</div></section>
+
+<script>
+{
+const GEO={"eu":[{"n":"Russia","d":"M471,120L450,124L435,123L437,114L452,106L464,107L470,110L469,115ZM600,132L596,134L593,134L591,139L586,140L580,128L575,123L577,120L587,118L590,113L585,109L576,107L576,104L570,102L560,91L561,85L557,76L545,75L540,78L537,74L525,72L519,61L515,52L509,48L512,41L505,24L510,10L507,7L512,0L600,0Z"},{"n":"Norway","d":"M348,0L347,15L339,29L334,41L327,29L306,52L292,56L278,45L275,23L275,0L348,0Z"},{"n":"France","d":"M274,228L280,234L299,238L292,251L290,265L286,269L280,266L280,272L269,282L269,291L275,288L280,297L279,303L283,311L278,316L281,332L288,335L286,343L273,354L245,347L223,352L220,363L203,364L188,354L182,357L157,345L152,336L161,325L170,287L159,264L151,252L132,241L133,227L151,226L172,234L171,211L182,222L213,210L219,194L230,191L231,198L237,199L242,208L250,218L257,217L268,226L270,228ZM305,365L314,357L317,375L312,390L305,386L302,372Z"},{"n":"Tunisia","d":"M294,520L297,508L294,489L298,479L316,471L327,473L326,483L340,476L341,480L333,490L333,499L339,504L337,520L294,520Z"},{"n":"Algeria","d":"M126,520L126,513L122,499L140,490L158,489L169,482L185,478L213,477L240,478L248,481L263,474L280,475L287,480L298,479L294,489L297,508L294,520L126,520Z"},{"n":"Sweden","d":"M401,0L402,1L412,11L405,35L395,41L394,75L389,94L375,93L370,110L357,111L353,92L343,70L334,41L334,41L339,29L347,15L348,0L401,0Z"},{"n":"Belarus","d":"M525,72L537,74L540,78L545,75L557,76L561,85L560,91L570,102L576,104L576,107L585,109L590,113L587,118L577,120L575,123L580,128L586,140L576,144L574,149L576,159L571,158L560,162L556,158L552,163L547,161L537,163L523,161L510,162L501,164L495,171L490,173L488,164L483,156L489,150L488,142L483,136L481,127L492,125L503,115L504,104L512,95L509,87L515,82Z"},{"n":"Ukraine","d":"M600,265L594,278L587,276L582,281L575,278L578,276L579,268L581,261L579,258L581,256L583,258L591,257L594,254L591,253L592,250L586,246L582,239L576,237L575,230L568,226L563,227L552,223L544,227L541,230L536,232L534,237L524,241L521,245L514,241L505,242L497,242L492,247L490,242L482,238L483,229L486,224L489,224L484,216L493,198L499,194L499,189L490,173L495,171L501,164L510,162L523,161L537,163L547,161L552,163L556,158L560,162L571,158L576,159L574,149L576,144L586,140L586,140L591,139L593,134L596,134L600,132L600,265Z"},{"n":"Poland","d":"M481,127L483,136L488,142L489,150L483,156L488,164L490,173L499,189L499,194L493,198L484,216L489,224L486,224L473,218L464,222L457,221L450,226L443,220L438,223L437,222L430,213L421,213L419,207L410,205L409,211L401,207L402,202L392,201L386,195L380,182L381,175L377,165L372,158L375,153L372,143L380,136L397,126L411,118L423,120L424,125L435,123L450,124L471,120L477,121Z"},{"n":"Austria","d":"M416,252L415,260L408,261L411,265L407,278L405,281L393,283L387,288L375,287L356,282L352,275L339,279L338,283L329,280L322,280L316,276L318,271L318,268L322,267L329,272L331,267L342,268L352,264L358,264L363,268L364,265L361,252L366,249L370,240L380,246L387,237L392,235L402,241L408,239L415,242L414,245Z"},{"n":"Hungary","d":"M482,238L490,242L492,247L484,252L480,266L474,281L464,286L455,286L445,293L440,296L429,294L417,286L413,284L410,278L407,278L411,265L408,261L415,260L416,252L423,256L428,258L439,254L439,250L445,249L451,245L452,246L458,243L461,238L465,236L479,240Z"},{"n":"Moldova","d":"M541,230L544,227L552,223L563,227L568,226L575,230L576,237L582,239L586,246L592,250L591,253L594,254L591,257L583,258L581,256L579,258L581,261L579,268L578,276L575,278L570,270L570,262L567,253L557,244L551,236L546,231Z"},{"n":"Romania","d":"M575,278L582,281L587,276L594,278L596,282L590,288L586,288L588,312L579,312L567,307L552,315L546,322L525,325L514,323L508,326L503,318L500,315L502,312L499,310L495,315L486,310L484,302L474,299L472,293L464,286L474,281L480,266L484,252L492,247L497,242L505,242L514,241L521,245L524,241L534,237L536,232L541,230L546,231L551,236L557,244L567,253L570,262L570,270Z"},{"n":"Lithuania","d":"M509,87L512,95L504,104L503,115L492,125L481,127L477,121L471,120L469,115L470,110L464,107L452,106L447,89L459,81L477,80L488,76L490,79L496,80Z"},{"n":"Latvia","d":"M509,48L515,52L519,61L525,72L515,82L509,87L496,80L490,79L488,76L477,80L459,81L447,89L445,74L449,61L458,53L469,66L477,64L476,49L485,43L490,45L500,50Z"},{"n":"Estonia","d":"M507,7L510,10L505,24L512,41L509,48L500,50L490,45L485,43L476,49L475,37L472,40L464,34L461,23L473,15L485,9L497,10Z"},{"n":"Germany","d":"M372,143L375,153L372,158L377,165L381,175L380,182L386,195L381,197L377,195L374,199L365,203L361,208L352,213L354,219L356,227L363,232L370,240L366,249L361,252L364,265L363,268L358,264L352,264L342,268L331,267L329,272L322,267L318,268L304,261L301,266L290,265L292,251L299,238L280,234L274,228L275,219L273,215L275,201L274,181L281,181L285,174L289,155L287,149L289,144L299,144L301,148L309,138L307,131L306,120L315,122L322,119L323,127L334,132L334,139L346,135L353,129L366,136Z"},{"n":"Bulgaria","d":"M503,318L508,326L514,323L525,325L546,322L552,315L567,307L579,312L588,312L582,322L580,337L588,347L575,347L561,356L563,366L550,371L538,366L528,373L517,375L513,362L505,357L507,353L505,351L506,345L511,338L503,330L500,323Z"},{"n":"Greece","d":"M591,484L590,490L567,497L567,493L546,493L548,484L558,489L570,486L582,485L583,488ZM517,375L528,373L538,366L550,371L563,366L561,356L569,360L567,373L564,376L555,377L547,377L530,385L543,395L536,399L527,401L517,392L515,397L521,408L530,416L525,421L535,429L544,433L546,444L531,442L537,451L527,455L536,471L526,473L511,467L503,452L498,439L491,431L481,420L480,415L485,404L485,398L490,394L489,389L499,386L504,380L512,380L514,376Z"},{"n":"Turkey","d":"M600,443L593,435L579,426L583,410L572,402L584,380L600,376L600,443ZM600,364L587,367L582,375L572,388L565,380L564,376L567,373L569,360L561,356L561,356L575,347L588,347L591,354L600,356L600,364Z"},{"n":"Albania","d":"M489,389L490,394L485,398L485,404L480,415L477,414L476,409L467,404L464,395L464,381L465,374L462,372L460,365L466,355L467,358L471,356L474,361L478,363L480,370L479,377L483,385Z"},{"n":"Croatia","d":"M413,284L417,286L429,294L440,296L445,293L449,300L454,305L450,313L443,310L433,311L421,309L415,310L412,314L407,310L404,318L412,327L416,333L423,340L429,344L435,352L449,358L447,361L433,355L424,349L410,344L397,330L400,329L393,321L392,314L383,312L379,320L375,314L375,307L375,307L385,307L387,303L392,306L398,306L397,301L402,298L403,290Z"},{"n":"Switzerland","d":"M318,268L318,271L316,276L322,280L329,280L328,288L322,292L312,289L309,297L303,298L300,295L292,301L286,302L280,297L275,288L269,291L269,282L280,272L280,266L286,269L290,265L301,266L304,261Z"},{"n":"Luxembourg","d":"M273,215L275,219L274,228L270,228L268,226L270,215Z"},{"n":"Belgium","d":"M275,201L273,215L270,215L268,226L257,217L250,218L242,208L237,199L231,198L230,191L240,188L249,191L261,187L268,196Z"},{"n":"Netherlands","d":"M287,149L289,155L285,174L281,181L274,181L275,201L268,196L261,187L249,191L240,188L247,183L260,155L277,148Z"},{"n":"Portugal","d":"M44,345L50,342L56,340L58,351L66,353L69,351L78,353L80,364L72,368L68,383L65,385L63,394L56,395L59,408L52,420L56,427L53,431L45,438L45,444L37,448L30,443L21,443L27,429L29,416L23,413L21,404L25,392L33,387L36,379L42,368L44,360L43,352Z"},{"n":"Spain","d":"M45,444L45,438L53,431L56,427L52,420L59,408L56,395L63,394L65,385L68,383L72,368L80,364L78,353L69,351L66,353L58,351L56,340L50,342L44,345L48,332L44,322L67,313L84,320L103,324L117,330L129,332L152,336L157,345L182,357L188,354L203,364L220,363L220,375L205,387L185,389L183,396L172,405L164,421L169,433L159,441L154,453L141,455L127,469L107,466L92,463L81,468L73,474L65,471L61,463L59,451Z"},{"n":"Ireland","d":"M134,122L133,136L120,152L96,158L80,151L95,133L94,112L113,101L124,94L124,105L119,115L126,116Z"},{"n":"Italy","d":"M329,280L338,283L339,279L352,275L356,282L375,287L374,296L378,305L367,302L356,310L357,320L355,325L360,335L374,345L382,361L400,376L411,375L415,379L411,383L425,389L437,394L451,404L453,407L451,414L441,406L428,404L423,417L434,424L433,435L427,436L420,454L414,456L413,450L416,439L419,435L412,423L406,414L400,412L395,403L385,400L378,392L367,392L355,383L341,370L331,359L326,339L319,337L308,330L301,333L292,342L286,343L288,335L281,332L278,316L283,311L279,303L280,297L286,302L292,301L300,295L303,298L309,297L312,289L322,292L328,288ZM399,452L410,450L406,466L409,472L406,483L393,476L385,474L362,465L364,454L383,456ZM304,399L312,393L320,408L318,434L311,433L305,439L299,434L299,410L296,398Z"},{"n":"Denmark","d":"M322,119L315,122L306,120L302,108L302,88L304,82L307,76L317,75L321,70L330,64L329,74L326,81L327,87L334,90L331,97L327,95L319,110ZM350,96L354,106L347,123L335,112L334,103Z"},{"n":"United Kingdom","d":"M134,122L126,116L119,115L124,105L124,94L133,95L143,110ZM168,138L168,138L172,127L166,113L166,113L153,107L152,101L157,93L155,87L147,95L150,76L147,65L155,45L166,31L174,34L187,34L172,54L183,53L195,55L190,71L177,87L188,90L189,92L195,117L203,122L207,145L209,153L223,159L220,171L213,176L217,187L205,196L188,194L166,196L161,191L151,199L140,195L130,200L124,195L146,178L158,176L158,176L139,169L137,161L151,157L147,145L151,133Z"},{"n":"Slovenia","d":"M375,287L387,288L393,283L405,281L407,278L410,278L413,284L403,290L402,298L397,301L398,306L392,306L387,303L385,307L375,307L378,305L374,296Z"},{"n":"Finland","d":"M475,0L470,3L454,10L447,0L445,0L475,0Z"},{"n":"Slovakia","d":"M486,224L483,229L482,238L479,240L465,236L461,238L458,243L452,246L451,245L445,249L439,250L439,254L428,258L423,256L416,252L414,245L415,242L416,238L422,238L426,235L426,233L429,232L429,228L432,226L434,223L437,222L438,223L443,220L450,226L457,221L464,222L473,218Z"},{"n":"Czechia","d":"M386,195L392,201L402,202L401,207L409,211L410,205L419,207L421,213L430,213L437,222L434,223L432,226L429,228L429,232L426,233L426,235L422,238L416,238L415,242L408,239L402,241L392,235L387,237L380,246L370,240L363,232L356,227L354,219L352,213L361,208L365,203L374,199L377,195L381,197Z"},{"n":"Morocco","d":"M3,520L7,516L26,511L40,505L56,487L63,476L75,479L83,489L99,490L115,498L122,499L122,499L126,513L126,520L3,520Z"},{"n":"Bosnia and Herz.","d":"M449,358L435,352L429,344L423,340L416,333L412,327L404,318L407,310L412,314L415,310L421,309L433,311L443,310L450,313L455,313L453,322L460,328L459,338L456,339L454,341L449,347Z"},{"n":"Macedonia","d":"M505,357L513,362L517,375L514,376L512,380L504,380L499,386L489,389L483,385L479,377L480,370L482,370L482,365L490,361L494,360L498,358Z"},{"n":"Serbia","d":"M445,293L455,286L464,286L472,293L474,299L484,302L486,310L495,315L499,310L502,312L500,315L503,318L500,323L503,330L511,338L506,345L505,351L507,353L505,357L498,358L494,360L493,359L494,356L495,351L493,351L490,348L487,347L485,345L482,344L480,341L477,343L476,350L473,351L474,350L468,346L463,345L460,342L456,339L459,338L460,328L453,322L455,313L450,313L454,305L449,300Z"},{"n":"Montenegro","d":"M471,356L467,358L466,355L460,365L462,372L459,370L454,364L447,361L449,358L449,347L454,341L456,339L460,342L463,345L468,346L474,350L473,351Z"},{"n":"Kosovo","d":"M480,370L478,363L474,361L471,356L473,351L476,350L477,343L480,341L482,344L485,345L487,347L490,348L493,351L495,351L494,356L493,359L494,360L490,361L482,365L482,370Z"}],"pl":"M398.9,234.3L401.2,239.0L402.1,242.6L401.2,245.4L401.5,248.4L403.4,251.4L409.8,260.7L413.0,269.7L414.9,273.2L419.6,277.7L420,279.6L418.1,281.2L416.6,281.4L415.4,281.9L414.6,283.5L415.9,285.2L417.5,287.6L419.5,294.7L419.3,300.4L417.8,301.9L415.7,305.3L414.5,308.4L403.4,310.5L400.9,313.9L394.8,320.3L390.7,323.9L384.6,330.6L374.9,342.0L371.4,346.8L368.9,350.6L361.1,361.0L358.7,365.4L359.2,369.0L361.7,377.4L362.2,381.3L361.7,384.7L361.0,387.9L361.1,389.2L363.4,391.4L367.1,395.0L367.2,396.1L366.7,397.7L365.4,398.9L360.8,397.7L355.8,395.2L354.0,395.6L351.3,395.0L339.9,390.3L332.2,386.7L331.4,384.4L330.1,380.9L326.7,378.1L319.3,375.6L316.1,373.6L304.0,372.6L298.7,372.5L295.1,373.3L292.6,373.3L289.3,378.3L287.0,379.8L283.7,379.9L280.8,379.0L277.8,376.4L273.1,375.0L269.6,375.6L267.2,375.1L264.9,375.0L264.1,375.4L262.5,375.4L259.9,376.7L257.2,378.4L254.0,379.8L251.7,382.8L249.6,388.5L243.7,386.0L241.7,387.1L238.8,387.9L236.9,387.1L237.3,385.1L238.2,382.8L238.2,379.7L237.6,376.2L235.8,375.1L233.1,374.6L231.5,374.0L231.4,372.8L230.0,371.4L227.6,367.7L225.2,363.0L223.7,361.6L221.4,363.8L217.8,366.3L215.6,367.2L211.4,374.4L203.7,374.6L203.2,371.3L202.4,368.1L198.1,367.2L197.9,365.3L197.0,360.6L188.0,351.2L186.8,347.2L187.3,345.8L186.7,343.3L184.7,341.8L177.6,340.0L175.8,341.0L174.1,340.0L171.5,337.7L167.1,335.9L166.7,334.9L165.0,333.3L164.1,333.0L163.6,334.1L162.3,335.4L157.7,337.2L155.9,336.4L154.2,335.0L152.3,331.7L149.5,328.8L147.3,327.8L145.9,326.2L145.6,325.1L150.8,322.7L151.8,320.3L151.2,315.8L150.5,315.2L148.5,316.7L144.2,318.0L140.3,318.7L138.3,318.7L127.3,310.5L120.0,308.0L115.7,307.3L115.3,308.1L117.3,312.7L120.6,318.3L120.4,319.8L116.5,322.1L114.2,323.1L111.5,325.1L109.2,327.8L107.4,328.9L105.6,328.7L103.9,327.3L99.2,319.0L93.5,312.7L92.9,311.2L91.0,310.9L88.5,309.5L87.6,307.4L88.9,305.5L90.6,303.5L93.8,302.4L94.7,301.4L95.3,299.7L96.3,297.6L96.0,296.9L93.9,294.4L90.6,292.1L81.5,293.9L79.1,295.0L77.7,293.5L76.6,291.1L74.2,290.8L71.2,288.6L67.4,286.5L63.8,285.9L56.2,282.9L53.3,282.8L51.6,281.8L49.8,279.4L48.3,277.0L47.5,271.9L41.9,269.7L36.3,268.2L36.0,269.0L36.2,274.0L35.9,276.8L32.2,278.4L28.6,278.6L28.9,277.7L33.1,268.7L35.1,262.8L37.4,252.2L34.7,243.8L33.9,239.9L32.7,238.1L25.1,234.0L24.5,232.5L25.7,226.9L25.1,224.5L23.3,222.1L20.9,217.2L19.8,213.0L23.0,208.0L23.7,204.5L25.1,199.5L26.0,196.7L26.2,195.9L24.2,194.0L23.7,191.3L24.2,187.3L23.1,184.3L20.4,182.5L18.7,180.0L17.8,176.8L18.6,171.9L20.6,165.2L16.2,157.1L5.3,147.6L0,140.9L0.4,137.1L2.7,133.7L6.9,130.5L10.1,125.0L11.8,118.4L11.9,117.2L12.1,112.5L7.1,93.2L6.3,88.4L5.7,82.5L5.4,80.9L15.1,84.9L19.0,87.3L18.6,84.7L17.8,82.5L18.3,79.1L18.0,74.2L9.3,71.7L3.6,70.9L2.8,67.4L3.4,65.1L5.1,66.5L10.7,67.0L24.7,60.3L48.8,51.6L74.5,43.3L80.6,42.5L86.6,40.7L88.8,37.7L91.0,35.6L94.5,30.2L102.3,21.6L116.1,18.6L121.2,14.5L131.8,8.8L156.4,2.5L166.5,1.1L176.5,1.0L185.5,5.9L194.9,12.1L196.7,15.9L191.5,13.5L184.1,8.0L181.4,7.7L187.7,24.6L191.1,30.5L198.2,35.1L204.1,36.4L222.2,33.8L228.7,30.3L230.5,28.5L232.2,29.4L244.0,30.3L256.0,31.3L275.2,32.3L295.2,33.4L316.0,34.6L338.4,35.7L362.2,36.4L363.6,35.9L366.0,33.1L369.0,33.4L372.5,35.2L374.2,36.6L374.8,38.1L375.2,39.7L377.2,40.1L380.7,41.3L385.4,44.3L389.0,47.2L392.5,51.3L393.7,55.9L393.7,61.2L393.6,64.5L393.9,65.9L398.7,90.1L406.8,113.3L409.6,124.5L410.9,130.5L411.8,139.0L412.1,145.0L412.1,148.4L411.5,153.0L409.0,155.8L393.7,163.6L390.7,166.0L386.3,172.1L382.1,178.4L381.1,180.5L380.8,181.8L381.8,184.0L387.2,187.2L392.8,189.9L394.6,192.0L398.6,194.5L400.1,196.7L401.0,198.8L400.9,203.4L399.0,209.8L399.8,214.5L398.0,217.7L396.5,221.2L396.2,227.5Z","pc":{"Warszawa":[289.7,185.8],"Wrocław":[122.2,261.9],"Poznań":[118,173.4],"Gdańsk":[190.4,36.5],"Kraków":[244.7,331.5],"Łódź":[224.5,218],"Celestynów":[305.7,197.5],"Katowice":[206,318.3],"Czaplinek":[297.7,205]},"war":[457.7,165.2]};
+const fmt=n=>Math.round(n).toLocaleString('pl-PL');
+const kz=n=>(n/1000).toLocaleString('pl-PL',{maximumFractionDigits:0})+' tys.';
+const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const OPTS=[
+ {id:1,n:'Okres przejściowy z Paluchem',what:'Pracujemy na Paluchu jeszcze 3–6 miesięcy, a w tym czasie zakładamy fundację.',team:'Dorota, Klaudia i Jola, jak dziś',start:'nic',rev:'jak dziś: kontrakty Doroty i Klaudii (≈ 34 tys. zł miesięcznie razem)',sub:'3–6 miesięcy, warunki jak w 2026',fte:1.5,fteL:'jak dziś',cap:0,capL:'0 zł',inc:276,incL:'≈ 23 tys./mies.',col:'#2f49d1',
+  plus:['Psy w żółtych boksach nie zostają bez opieki','Stały przychód na czas zakładania fundacji','Czas na negocjację danych i nazwy'],
+  minus:['Schronisko musi ogłosić nowy przetarg, otwarty dla wszystkich','Dalsza praca w warunkach, które męczą','Trudno nie zdradzić planów'],
+  kill:'Ktoś inny złoży ofertę albo schronisko znów wpisze 12 miesięcy i 7 dni w tygodniu.'},
+ {id:2,n:'Czyste wyjście od 1 stycznia',what:'Od 1 stycznia kończymy z Paluchem i zarabiamy na szkoleniach i konsultacjach.',team:'1 osoba do organizacji, na pół etatu lub cały',start:'≈ 20–30 tys. zł (rejestracja, znak, materiały)',rev:'≈ 100 tys. zł w pierwszym roku',sub:'Fundacja, kursy i praktyka prywatna',fte:0.75,fteL:'0,5–1 etatu',cap:30,capL:'≈ 20–30 tys. zł',inc:99,incL:'≈ 100 tys. w 1. roku',col:'#0b8f7d',
+  plus:['Pełna swoboda od razu','Koniec obowiązku obecności 7 dni w tygodniu','Pełna energia na fundację i akademię'],
+  minus:['Koniec kontraktów z Paluchem: Doroty (182 tys. zł w 2026) i Klaudii (223 tys. zł w 2026)','Psy z żółtych boksów mogą zostać bez opieki, ryzyko wizerunkowe','Brak dostępu do psów na praktyki'],
+  kill:'Akademia nie zbierze kursantów w pierwszych miesiącach.'},
+ {id:3,n:'Ośrodek w cudzym schronisku',what:'Prowadzimy 6–10 boksów w innym schronisku; płaci gmina lub schronisko za dobę.',team:'2–3 behawiorystki',start:'≈ 20–100 tys. zł na przystosowanie boksów',rev:'≈ 250–370 tys. zł rocznie',sub:'6–10 miejsc jako partner lub podwykonawca',fte:2.5,fteL:'2–3 behawiorystki',cap:60,capL:'≈ 20–100 tys. zł',inc:310,incL:'≈ 250–370 tys./rok',col:'#e86a12',
+  plus:['Bez prowadzenia schroniska: karmienie i sprzątanie po stronie gospodarza','Wzór już znany gminom (konkursy, porozumienia)','Szybki start, mały kapitał'],
+  minus:['Zależność od gospodarza i jego zasad','Trzeba znaleźć partnera (np. Celestynów, Czaplinek)','Stawka za dobę wymaga osobnej pozycji w budżecie gminy'],
+  kill:'W ciągu 12 miesięcy żadne schronisko ani gmina nie zgodzi się na stawkę za dobę.'},
+ {id:4,n:'Własny mały ośrodek',what:'Własne miejsce dla najwyżej 15 psów.',team:'5–6 osób: behawiorystki i opiekunowie',start:'0,3–2 mln zł',rev:'≈ 0,9 mln zł rocznie, żeby pokryć koszty',sub:'do 15 psów, opcja do rozważenia',fte:5.5,fteL:'5–6 etatów',cap:1000,capL:'0,3–2 mln zł',inc:700,incL:'≈ 700 tys./rok potrzeba',col:'#d1127b',
+  plus:['Pełna kontrola nad warunkami dla psów','Baza dla akademii i badań','Do 15 psów bez wymogu 150 m od zabudowy'],
+  minus:['Pełna odpowiedzialność za obiekt i psy 7 dni w tygodniu','Duży kapitał i dużo ludzi','Teren bez przetargu dopiero po 2 latach (status OPP)'],
+  kill:'Brak terenu i co najmniej dwóch gmin z umowami na stawkę za dobę.'},
+ {id:5,n:'Akademia i licencje',what:'Szkolimy i certyfikujemy behawiorystów, a później udzielamy licencji. Działa obok każdej opcji.',team:'1 osoba do organizacji, na pół etatu',start:'≈ 185 tys. zł na pierwsze 2 lata, zanim zacznie zarabiać',rev:'≈ 100 tys. zł w 1. roku, ≈ 460 tys. zł w 2031',sub:'warstwa do każdej opcji',fte:0.5,fteL:'0,5–0,75 etatu',cap:185,capL:'≈ 185 tys. zł pomostu',inc:464,incL:'≈ 464 tys. w 2031 (bazowy)',col:'#7a4fd6',
+  plus:['Wiedza zarabia bez psów na miejscu','Rynek zagraniczny (Hiszpania, Włochy)','Marka i rozpoznawalność'],
+  minus:['Licencje są dodatkiem, nie główny dochód','Konkurencja: kurs za 9 000 zł','Potrzebne dane o wynikach i porozumienie w sprawie nazwy'],
+  kill:'Brak danych o wynikach albo brak zgody miasta na nazwę.'}
+];
+const REC=new Set([2,3,5]);
+const maxF=6,maxC=1000,maxI=700;
+document.getElementById('opts').innerHTML=OPTS.map(o=>`<div class="opt${o.id===1||o.id===2?'':''}${REC.has(o.id)?' rec':''}">${REC.has(o.id)?'<span class="tag">propozycja</span>':''}
+ 
+ <h3><span style="display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:${o.col};color:#fff;font-size:14px;margin-right:6px;vertical-align:2px">${o.id}</span>${esc(o.n)}</h3>
+ <p style="margin:2px 0 4px;font-size:14px">${esc(o.what)}</p>
+ <dl class="kv"><dt>Kogo potrzeba</dt><dd>${esc(o.team)}</dd><dt>Ile włożyć na start</dt><dd class="est">${esc(o.start)}</dd><dt>Ile może przynieść</dt><dd class="est">${esc(o.rev)}</dd></dl>
+</div>`).join('');
+document.querySelector('.opts').insertAdjacentHTML('afterend','<p class="note" style="color:#3b3428;margin-top:12px">Jedna z możliwych ścieżek: opcja 1 lub 2 na start, do tego od razu 5, a w ciągu roku 3. Opcja 4 dopiero wtedy, gdy będą dane i umowy z gminami.</p>');
+
+const EX=[OPTS[0],OPTS[1]];
+document.getElementById('exits').innerHTML=EX.map(o=>`<div class="panel"><h3 style="color:${o.col}">${esc(o.n)}</h3><p class="note">${esc(o.sub)}</p><div class="pc"><div class="plus"><h4>Korzyści</h4><ul>${o.plus.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div><div class="minus"><h4>Konsekwencje</h4><ul>${o.minus.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></div><div class="kill"><b>Haczyk:</b> ${esc(o.kill)}</div></div>`).join('');
+document.getElementById('detail').innerHTML=OPTS.slice(2).map(o=>`<div class="panel" style="border-top:6px solid ${o.col}"><h3>${o.id}. ${esc(o.n)}</h3><p class="note">${esc(o.what)} Kogo potrzeba: ${esc(o.team)}. Na start: ${esc(o.start)}. Może przynieść: ${esc(o.rev)}.</p><div class="pc"><div class="plus"><h4>Korzyści</h4><ul>${o.plus.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div><div class="minus"><h4>Konsekwencje</h4><ul>${o.minus.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></div><div class="kill"><b>Haczyk:</b> ${esc(o.kill)}</div></div>`).join('');
+
+/* skąd pieniądze */
+const MIX=[['Umowy z gminami i schroniskami (80 zł za dzień pobytu psa)',199,'--teal'],['Granty, np. NIW NOWEFIO',50,'--cob'],['Kursy i warsztaty',40,'--ora'],['Darczyńcy i wirtualne adopcje',11,'--fu']];
+document.getElementById('mix').innerHTML=MIX.map(m=>`<div style="width:${m[1]/3}%;background:var(${m[2]})"></div>`).join('');
+document.getElementById('mixL').innerHTML=MIX.map(m=>`<div style="display:flex;gap:8px;align-items:center"><span class="light" style="background:var(${m[2]})"></span><span style="flex:1">${m[0]}</span><b style="white-space:nowrap">≈ ${m[1]} tys. zł</b></div>`).join('');
+
+/* stawki dzienne */
+const RT=[['Gmina płaci schronisku (Mrozy)',10,10,'--cob',''],['Porozumienie gmin (Będzino–Koszalin)',30,30,'--cob',''],['Paluch płaci za boks behawioralny',96,151,'--teal','≈'],['Nasz ośrodek w cudzym schronisku',121,121,'--ora','≈'],['Hotel z resocjalizacją (rynek)',150,210,'--mute',''],['Nasze własne miejsce na 15 psów',190,190,'--fu','≈']];
+document.getElementById('rates').innerHTML=RT.map(r=>{const a=r[1]/220*100,b=r[2]/220*100,one=r[1]===r[2];return `<div class="rate"><span>${r[0]}</span><div style="position:relative;height:18px;background:var(--paper);border-radius:9px">${one?`<span style="position:absolute;left:calc(${a}% - 9px);top:0;width:18px;height:18px;border-radius:50%;background:var(${r[3]})"></span>`:`<span style="position:absolute;left:${a}%;width:${b-a}%;top:3px;height:12px;border-radius:6px;background:var(${r[3]})"></span>`}</div><b style="text-align:right;white-space:nowrap">${r[4]} ${one?r[1]:r[1]+'–'+r[2]} zł</b></div>`}).join('');
+
+/* akademia */
+const SC={'Ostrożny':{k:[0,36,48,48,60],w:[24,36,36,48,48],l:[0,15,27,39,36],c:[149,151,159,173,176],cum:[-125,-189,-237,-274,-306]},
+ 'Bazowy':{k:[54,90,108,108,126],w:[45,75,90,105,120],l:[0,50,98,171,218],c:[256,243,260,293,337],cum:[-157,-185,-149,-58,69]},
+ 'Ambitny':{k:[96,168,216,240,288],w:[80,160,200,240,280],l:[40,156,344,524,664],c:[359,367,417,471,524],cum:[-143,-26,318,851,1559]}};
+let sc='Bazowy';
+document.getElementById('scen').innerHTML=Object.keys(SC).map(k=>`<button data-k="${k}" aria-pressed="${k===sc}">${k}</button>`).join('');
+document.getElementById('scen').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;sc=b.dataset.k;document.querySelectorAll('#scen button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.k===sc));drawA()});
+const A=document.getElementById('acad');
+function drawA(){if(A.clientWidth<60)return;const W=A.clientWidth,H=A.clientHeight,d=SC[sc],yrs=[2027,2028,2029,2030,2031];
+ const m={l:44,r:10,t:48,b:46},iw=W-m.l-m.r,ih=H-m.t-m.b,mx=Math.max(...d.k.map((v,i)=>v+d.w[i]+d.l[i]),...d.c)*1.08;
+ const y=v=>m.t+ih-v/mx*ih,bw=Math.min(70,iw/5*.55);
+ const cols=[css('--cob'),css('--teal'),css('--ora')];let s='';
+ [0,.25,.5,.75,1].forEach(f=>{const v=Math.round(mx*f/100)*100;s+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y(v)}" y2="${y(v)}" stroke="${css('--line')}"/><text x="${m.l-6}" y="${y(v)+4}" text-anchor="end">${v}</text>`});
+ yrs.forEach((yr,i)=>{const cx=m.l+iw*(i+.5)/5;let base=0;[d.k[i],d.w[i],d.l[i]].forEach((v,j)=>{s+=`<rect x="${cx-bw/2}" y="${y(base+v)}" width="${bw}" height="${Math.max(0,y(base)-y(base+v))}" fill="${cols[j]}"/>`;base+=v});
+  s+=`<line x1="${cx-bw/2-6}" x2="${cx+bw/2+6}" y1="${y(d.c[i])}" y2="${y(d.c[i])}" stroke="${css('--fu')}" stroke-width="3"/>`;
+  s+=`<text x="${cx}" y="${H-m.b+18}" text-anchor="middle">${yr}</text><text x="${cx}" y="${m.t-10}" text-anchor="middle" style="font-weight:600;fill:${d.cum[i]<0?css('--fu'):css('--teal')}">${d.cum[i]>0?'+':''}${d.cum[i]}</text>`});
+ const lg=[['kursy',cols[0]],['warsztaty',cols[1]],['licencje',cols[2]],['koszt',css('--fu')]];
+ s+=lg.map((g,i)=>`<rect x="${m.l+i*(W<520?70:100)}" y="${H-16}" width="12" height="12" fill="${g[1]}"/><text x="${m.l+i*(W<520?70:100)+16}" y="${H-6}">${g[0]}</text>`).join('');
+ s+=`<text x="${m.l}" y="12" style="fill:${css('--mute')}">tys. zł · liczby u góry: wynik narastająco</text>`;
+ A.innerHTML=`<svg viewBox="0 0 ${W} ${H}">${s}</svg>`;}
+const roA=new ResizeObserver(drawA);roA.observe(A);
+
+/* matryca */
+const M=document.getElementById('matrix');
+const PTS=[['ASPCA (USA)',.18,.62,'--cob'],['Dogs Trust (UK)',.32,.75,'--cob'],['Best Friends (USA)',.45,.55,'--cob'],['Tierheim Berlin',.5,.4,'--cob'],['Hotele z resocjalizacją (PL)',.55,.15,'--ora'],['Duch Leona: azyl bez adopcji',.88,.08,'--mute'],['Żółte Boksy',.86,.86,'--fu']];
+function drawM(){if(M.clientWidth<60)return;const W=M.clientWidth,H=M.clientHeight,m={l:30,r:14,t:16,b:40},iw=W-m.l-m.r,ih=H-m.t-m.b;let s='';
+ s+=`<rect x="${m.l+iw/2}" y="${m.t}" width="${iw/2}" height="${ih/2}" fill="${css('--fu')}" opacity=".08"/>`;
+ s+=`<line x1="${m.l}" x2="${W-m.r}" y1="${m.t+ih/2}" y2="${m.t+ih/2}" stroke="${css('--line')}"/><line x1="${m.l+iw/2}" x2="${m.l+iw/2}" y1="${m.t}" y2="${m.t+ih}" stroke="${css('--line')}"/>`;
+ s+=`<text x="${m.l}" y="${H-12}">psy lękowe</text><text x="${W-m.r}" y="${H-12}" text-anchor="end">psy agresywne</text>`;
+ s+=`<text transform="translate(${m.l-12} ${m.t+ih}) rotate(-90)">tygodnie</text><text transform="translate(${m.l-12} ${m.t+70}) rotate(-90)">miesiące</text>`;
+ PTS.forEach(p=>{const x=m.l+p[1]*iw,y=m.t+(1-p[2])*ih,c=css(p[3]),big=p[0]==='Żółte Boksy';const anc=p[1]>.7?'end':'start',dx=p[1]>.7?-12:12;
+  s+=`<circle cx="${x}" cy="${y}" r="${big?11:7}" fill="${c}"/><text x="${x+dx}" y="${y+4}" text-anchor="${anc}" style="${big?'font-weight:700':''}">${esc(p[0])}</text>`});
+ M.innerHTML=`<svg viewBox="0 0 ${W} ${H}">${s}</svg>`;}
+const roM=new ResizeObserver(drawM);roM.observe(M);
+
+/* pie */
+const P=document.getElementById('pie');
+const PIE=[['Adopcje i zwroty do właścicieli',44799,'--teal'],['Zostały w schroniskach na koniec roku',22292,'--sun'],['Eutanazje',1844,'--fu'],['Inne (np. padnięcia)',1292,'--mute']];
+function drawP(){if(P.clientWidth<60)return;const W=P.clientWidth,H=P.clientHeight,R=Math.min(H/2-10,W*.22),cx=R+10,cy=H/2,tot=PIE.reduce((a,b)=>a+b[1],0);let a0=-Math.PI/2,s='';
+ PIE.forEach(p=>{const a1=a0+p[1]/tot*2*Math.PI,L=a1-a0>Math.PI?1:0,r2=R*.55;
+  s+=`<path d="M${cx+R*Math.cos(a0)} ${cy+R*Math.sin(a0)}A${R} ${R} 0 ${L} 1 ${cx+R*Math.cos(a1)} ${cy+R*Math.sin(a1)}L${cx+r2*Math.cos(a1)} ${cy+r2*Math.sin(a1)}A${r2} ${r2} 0 ${L} 0 ${cx+r2*Math.cos(a0)} ${cy+r2*Math.sin(a0)}Z" fill="${css(p[2])}"/>`;a0=a1});
+ s+=`<text x="${cx}" y="${cy-2}" text-anchor="middle" style="font-weight:700;font-size:18px">70 227</text><text x="${cx}" y="${cy+16}" text-anchor="middle">psów</text>`;
+ const lx=cx+R+20;PIE.forEach((p,i)=>{const y=cy-66+i*42;s+=`<rect x="${lx}" y="${y-10}" width="12" height="12" fill="${css(p[2])}"/><text x="${lx+18}" y="${y}">${fmt(p[1])} · ${(p[1]/tot*100).toLocaleString('pl-PL',{maximumFractionDigits:1})}%</text><text x="${lx+18}" y="${y+15}" style="fill:${css('--mute')};font-size:12px">${esc(W<480?p[0].split(' ')[0]:p[0])}</text>`});
+ P.innerHTML=`<svg viewBox="0 0 ${W} ${H}">${s}</svg>`;}
+const roP=new ResizeObserver(drawP);roP.observe(P);
+
+/* mapa Warszawy */
+const MW=document.getElementById('mapW');
+const PL=[['Paluch',52.165,20.955,0,'s'],['Czaplinek',51.95,21.17,600,'g'],['Góra Kalwaria',51.98,21.215,392,'g'],['Celestynów (TOZ)',52.06,21.39,98,'g'],['Wiązowna',52.17,21.29,50,'g'],['Serock',52.51,21.07,237,'g'],['Pomiechówek',52.47,20.73,30,'g'],['Piaseczno',52.08,21.02,500,'g'],['Milanówek (TOZ)',52.12,20.67,0,'s']];
+const WIS=[[51.8,21.3],[51.98,21.24],[52.1,21.1],[52.23,21.04],[52.33,20.95],[52.4,20.8],[52.43,20.7],[52.45,20.55]];
+function drawW(){if(MW.clientWidth<60)return;const W=MW.clientWidth,H=MW.clientHeight,km=Math.min(W,H)/2/58,cx=W/2,cy=H/2+10;
+ const xy=(la,lo)=>[cx+(lo-21.01)*68.3*km,cy-(la-52.23)*111.2*km];let s='';
+ s+=`<circle cx="${cx}" cy="${cy}" r="${50*km}" fill="${css('--sun')}" opacity=".18" stroke="${css('--sun')}" stroke-width="2" stroke-dasharray="6 5"/><text x="${cx}" y="${cy-50*km-6}" text-anchor="middle">50 km</text>`;
+ s+=`<polyline points="${WIS.map(p=>xy(p[0],p[1]).join(',')).join(' ')}" fill="none" stroke="${css('--cob')}" stroke-width="3" opacity=".45"/>`;
+ s+=`<circle cx="${cx}" cy="${cy}" r="5" fill="${css('--ink')}"/><text x="${cx+8}" y="${cy-6}" style="font-weight:600">Warszawa</text>`;
+ PL.forEach(p=>{const [x,y]=xy(p[1],p[2]);const r=p[4]==='g'?Math.max(5,Math.sqrt(p[3])*.9):6;const c=p[0]==='Czaplinek'?css('--fu'):p[4]==='s'?css('--cob'):css('--ora');
+  const left=x>cx+20&&p[0]!=='Czaplinek';s+=`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" opacity=".85"/><text x="${left?x+r+4:x-r-4}" y="${y+4}" text-anchor="${left?'start':'end'}" style="${p[0]==='Czaplinek'?'font-weight:700':''}">${esc(p[0])}</text>`});
+ MW.innerHTML=`<svg viewBox="0 0 ${W} ${H}">${s}</svg>`;}
+const roW=new ResizeObserver(drawW);roW.observe(MW);
+
+/* mapa Polska/Europa */
+const PE=document.getElementById('mapPE');let view='PL';
+const TARGET={Spain:['--fu','1'],Italy:['--fu','1'],Germany:['--ora','2'],Netherlands:['--ora','2'],'United Kingdom':['--cob','P'],Poland:['--sun','']};
+function drawPE(){if(PE.clientWidth<60)return;const W=PE.clientWidth,H=PE.clientHeight;let s='';
+ if(view==='PL'){const sc=Math.min(W/420,H/400),ox=(W-420*sc)/2,oy=(H-400*sc)/2;
+  s+=`<g transform="translate(${ox} ${oy}) scale(${sc})"><path d="${GEO.pl}" fill="${css('--sun')}" opacity=".35" stroke="${css('--ink')}" stroke-width="${1/sc}"/></g>`;
+  const pts=[['Warszawa','Żółte Boksy','--fu',1,-16,'middle'],['Celestynów','TOZ','--cob',0,18,'start'],['Wrocław','behawiorysta w schronisku','--cob',0,4,'start'],['Poznań','behawiorystka na etacie','--cob',0,24,'middle'],['Gdańsk','behawiorystka (Promyk)','--cob',0,4,'start'],['Kraków','współpracownik KTOZ','--cob',0,16,'start'],['Katowice','kurs Edu-Canis 9 000 zł','--ora',0,-8,'end']];
+  pts.forEach(p=>{const c=GEO.pc[p[0]];const x=ox+c[0]*sc,y=oy+c[1]*sc;const right=p[5]==='start';s+=`<circle cx="${x}" cy="${y}" r="${p[3]?9:6}" fill="${css(p[2])}"/><text x="${p[5]==='middle'?x:right?x+10:x-10}" y="${y+p[4]}" text-anchor="${p[5]}" style="${p[3]?'font-weight:700':''}">${esc(W<480?p[0]:p[0]+': '+p[1])}</text>`});
+  document.getElementById('mapNote').textContent='Stali behawioryści w schroniskach są w kilku miastach, ale żadne nie ma opisanego programu dla psów agresywnych. Pomarańczowy punkt to konkurencyjny kurs dla behawiorystów schroniskowych.';
+ }else{const sc=Math.min(W/600,H/520),ox=(W-600*sc)/2,oy=(H-520*sc)/2;
+  s+=`<g transform="translate(${ox} ${oy}) scale(${sc})">`+GEO.eu.map(c=>{const t=TARGET[c.n];return `<path d="${c.d}" fill="${t?css(t[0]):css('--line')}" opacity="${t?.85:.6}" stroke="${css('--card')}" stroke-width="${1/sc}"/>`}).join('')+`</g>`;
+  const lab=[['Hiszpania: ustawa 7/2023',130,395],['Włochy: model no kill',370,360],['Niemcy',300,200],['Holandia',255,170],['Wielka Brytania: partnerstwo',150,120],['Polska',430,175]];
+  lab.forEach(l=>{s+=`<text x="${ox+l[1]*sc}" y="${oy+l[2]*sc}" text-anchor="middle" style="font-weight:600">${esc(W<480?l[0].split(':')[0]:l[0])}</text>`});
+  document.getElementById('mapNote').textContent='Fuksja: rynki z prawnym popytem na rehabilitację (pierwsza kolejność). Pomarańczowy: druga kolejność. Niebieski: Dogs Trust ma własny program, więc to raczej partner niż klient.';}
+ PE.innerHTML=`<svg viewBox="0 0 ${W} ${H}">${s}</svg>`;}
+const roE=new ResizeObserver(drawPE);roE.observe(PE);
+const vPL=document.getElementById('vPL'),vEU=document.getElementById('vEU');
+vPL.onclick=()=>{view='PL';vPL.setAttribute('aria-pressed','true');vEU.setAttribute('aria-pressed','false');drawPE()};
+vEU.onclick=()=>{view='EU';vEU.setAttribute('aria-pressed','true');vPL.setAttribute('aria-pressed','false');drawPE()};
+
+/* ścieżka */
+const ST=[['Styczeń','Okres przejściowy albo czyste wyjście','Opcja 1 lub 2','--cob'],['Styczeń–marzec','Fundacja w KRS, porozumienie w sprawie nazwy, pierwsze warsztaty','Opcja 5','#7a4fd6'],['Do końca 2027','Schronisko-partner i 6–10 miejsc, pilotaż z małego grantu, dane o wynikach','Opcja 3','--ora'],['2028+','Własne miejsce, kolejne ośrodki i licencje za granicą','Opcja 4 i 5','--fu']];
+document.getElementById('path').innerHTML=ST.map(s=>`<div class="step" style="border-color:${s[3].startsWith('--')?css(s[3]):s[3]}"><small style="color:#3b3428">${s[0]}</small><b>${esc(s[1])}</b><small style="color:#3b3428">${s[2]}</small></div>`).join('');
+}
+</script>
