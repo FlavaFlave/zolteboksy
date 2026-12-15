@@ -42,7 +42,7 @@ p{margin:.4em 0 .8em;max-width:70ch}
 .opt h3{font-size:17px}
 .opt .k{font-size:13px;color:#5d564a}
 .opt .kv dt{color:#5d564a}
-.kv{margin:0;display:grid;gap:2px;font-size:13.5px}.kv dt{font-weight:600;margin-top:6px;color:var(--mute);font-size:12.5px}.kv dd{margin:0}.kv dd.est{border-bottom:0}
+.kv{margin:0;display:grid;gap:2px;font-size:13.5px}.kv dt{font-weight:600;margin-top:6px;color:var(--mute);font-size:12.5px}.kv dd{margin:0}.kv dd.est{border-bottom:0}.kv dd.gain{font-weight:700;font-size:1.08em}
 .meter{display:grid;grid-template-columns:4.6em minmax(0,1fr);gap:2px 8px;align-items:center;font-size:13px}
 .meter span:last-child{grid-column:2;font-size:12.5px;white-space:normal}
 .meter i{display:block;height:10px;border-radius:5px;background:#eee3cc}
@@ -133,6 +133,23 @@ h2{scroll-margin-top:60px}
  .legendrow{font-size:14px}
  .toc a{font-size:14px;padding:8px 13px}
 }
+.opp{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:20px}
+.opp div{background:#1d1a14;color:#fffdf7;border-radius:14px;padding:14px}
+.opp b{display:block;font:800 26px/1.1 Archivo,sans-serif;color:#ffc21a}
+.opp span{display:block;font-size:13.5px;line-height:1.4;margin-top:6px}
+@media(max-width:980px){.opp{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.opp b{font-size:24px}.opp span{font-size:15px}}
+.opph{margin-top:22px;font-size:16px;text-transform:uppercase;letter-spacing:.06em}
+.st{display:inline-block;font:600 11px/1 Inter,sans-serif;font-style:normal;letter-spacing:.03em;text-transform:uppercase;border-radius:99px;padding:4px 7px;margin-bottom:8px;vertical-align:middle}
+.st.f{background:#0b8f7d;color:#fff}
+.st.e{background:#2f49d1;color:#fff}
+.st.a{background:transparent;color:inherit;border:1.5px dashed currentColor}
+.legend .st{margin:0 4px 0 0}
+.good{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px;margin-top:14px}
+.good div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.good b{display:block;margin-bottom:4px}
+.good small{display:block;color:var(--mute);margin-top:6px;font-size:13px}
+@media(max-width:600px){.good div{font-size:16px}.good small{font-size:14px}}
 </style>
 
 <section class="band hero">
@@ -145,12 +162,37 @@ h2{scroll-margin-top:60px}
    <span style="font:600 14px Inter;color:#1d1a14">Fundacja · Akademia</span>
   </div>
   <h1>A co gdybyśmy zbudowały Żółte Boksy po swojemu?</h1>
-  <p class="lead">Pięć możliwych dróg i jedna okazja, bez przesądzania. Przy każdej: co zyskujemy, co to za sobą pociąga, ilu ludzi i pieniędzy wymaga i gdzie jest haczyk. Dobry start może być lekki i rosnąć razem z wynikami.</p>
-  <div class="legend"><span>Liczba zwykła = z dokumentów</span><span>≈ przed liczbą albo <span class="est">kropkowane podkreślenie</span> = szacunek</span><span>Stan na 14.12.2026</span></div>
+  <p class="lead">Pięć dróg do zarabiania na tym, w czym jesteśmy najlepsze w Polsce. Przy każdej: ile może przynieść, kto zapłaci, jaki jest pierwszy płatny krok i co trzeba po drodze sprawdzić. Kierunki można łączyć i rosnąć razem z wynikami.</p>
+    <h3 class="opph">Okazja w liczbach</h3>
+  <div class="opp" aria-label="Okazja w liczbach">
+   <div><i class="st f">fakt</i><b>393 mln zł</b><span>tyle gminy wydały w 2024 r. na bezdomne psy; koszt na psa rośnie</span></div>
+   <div><i class="st f">fakt</i><b>497 tys. zł</b><span>tyle netto Paluch przeznacza w 2027 r. na pracę behawioralną z psami</span></div>
+   <div><i class="st e">dane</i><b>brak</b><span>programu długiej, bezpiecznej rehabilitacji psów agresywnych w Polsce – w przeglądzie rynku nie znalazłyśmy żadnego</span></div>
+   <div><i class="st a">założenie</i><b>≈ 7 psów</b><span>stale w programie wystarcza, żeby dwie z nas miały po ok. 7 tys. zł na rękę</span></div>
+   <div><i class="st f">fakt</i><b>9 000 zł</b><span>płacą dziś uczestnicy za najbliższy kurs pracy w schronisku</span></div>
+  </div>
+  <div class="legend"><span><i class="st f">fakt</i> z dokumentu lub źródła</span><span><i class="st e">dane</i> lub ≈ i <span class="est">kropkowane podkreślenie</span> = wyliczone z danych</span><span><i class="st a">założenie</i> = nasze przyjęcie, do sprawdzenia</span><span>Stan na 14.12.2026</span></div>
   <div class="opts" id="opts"></div>
  </div>
 </section>
 
+
+<section class="band">
+ <div class="wrap">
+  <h2>A co, jeśli to dobry moment?</h2>
+  <p>Kilka rzeczy zmieniło się w ostatnich miesiącach na naszą korzyść. Przy każdej zaznaczamy, czy to fakt, wyliczenie z danych, czy nasze założenie.</p>
+  <div class="good">
+   <div><i class="st f">fakt</i><b>Województwo dopłaca do pomocy behawioralnej</b>„Mazowsze dla zwierząt” wprost uznaje pomoc behawioralną w schroniskach za koszt: do 50%, maks. 30 tys. zł na gminę.<small>Regulamin programu 2026</small></div>
+   <div><i class="st f">fakt</i><b>Jest publiczny klient na naszą specjalizację</b>Paluch zamawia na 2027 r. pracę z psami z problemem agresji.<small>Postępowanie 2026-20</small></div>
+   <div><i class="st f">fakt</i><b>Duże miasta już wpisują pracę behawioralną do programów</b>Gdańsk, Wrocław i Tychy mają ją w programach opieki nad zwierzętami. Wokół Warszawy nie ma jej jeszcze żadna z 69 gmin – to miejsce dla nas.<small>Uchwały gmin 2026</small></div>
+   <div><i class="st f">fakt</i><b>Łatwiejsze małe zlecenia od gmin</b>Od września 2026 r. gmina może zlecić fundacji zadanie bez konkursu: do 20 tys. zł, do 40 tys. zł rocznie, bez dawnego limitu 90 dni.<small>Ustawa o pożytku publicznym, art. 19a</small></div>
+   <div><i class="st f">fakt</i><b>Gminy planują nowe schroniska</b>Burmistrz Konstancina proponuje gminom wspólne nowe schronisko. Wejście na etapie planowania to szansa na miejsca dla psów trudnych bez naszej inwestycji.<small>Media lokalne, 2026</small></div>
+   <div><i class="st f">fakt</i><b>Firmy finansują pracę behawiorystów</b>Schronisko w Chorzowie zatrudniło behawiorystę dzięki programowi firmy Mars z TOZ.<small>Strona schroniska</small></div>
+   <div><i class="st e">dane</i><b>Rehabilitacja może być tańsza niż dalszy pobyt</b>Rok psa na Paluchu to ≈ 36–49 tys. zł, a ok. 96 dni rehabilitacji ≈ 14–20 tys. zł.<small>Budżet Palucha 2026, stawki rynkowe; koszt średni, nie krańcowy</small></div>
+   <div><i class="st a">założenie</i><b>Psów trudnych może przybywać</b>Od 28.07.2027 r. obowiązują nowe zasady trzymania psów na uwięzi i w kojcach; może to zwiększyć liczbę psów odbieranych właścicielom.<small>Ustawa z 3.07.2026; skutek do sprawdzenia</small></div>
+  </div>
+ </div>
+</section>
 
 <section class="band" style="background:var(--card)">
  <div class="wrap">
@@ -226,14 +268,14 @@ h2{scroll-margin-top:60px}
   </div>
   <div class="grid2" style="margin-top:6px">
    <div class="panel">
-    <h3>Mocne strony i haczyki</h3>
+    <h3>Mocne strony i na co uważać</h3>
     <div class="pc" style="margin-top:8px"><div class="plus"><h4>Korzyści</h4><ul>
      <li>Działa i ma wpis weterynaryjny</li>
      <li>Najbliższy dom około 430 m, ujęcie wody 2,8 km</li>
      <li>Dojazd z drogi krajowej nr 50</li>
      <li>Poza parkiem krajobrazowym i Naturą 2000</li>
      <li>Gmina deklarowała chęć wspólnego zakupu</li></ul></div>
-     <div class="minus"><h4>Konsekwencje</h4><ul>
+     <div class="minus"><h4>Na co uważać</h4><ul>
      <li>Brak aktualnej oferty i ceny</li>
      <li>Brak planu miejscowego, a plan ogólny nieuchwalony: nowe budynki praktycznie zablokowane</li>
      <li>Nieznany stan prawny i techniczny budynków</li>
@@ -244,7 +286,7 @@ h2{scroll-margin-top:60px}
    <div class="panel">
     <h3>Trzy sposoby wejścia</h3>
     <div class="scroll"><table>
-     <thead><tr><th>Sposób</th><th>Korzyści</th><th>Konsekwencje</th></tr></thead>
+     <thead><tr><th>Sposób</th><th>Korzyści</th><th>Na co uważać</th></tr></thead>
      <tbody>
       <tr><td><b>A. Gminy kupują, my dzierżawimy skrzydło</b></td><td>Bez kapitału; sprawdzony wzór: w Gaju koło Śremu 8 gmin finansuje fundację, w 2026 roku 1,17 mln zł</td><td>Decyzje rad gmin; dzierżawa na ponad 3 lata wymaga zgody rady</td></tr>
       <tr><td><b>B. Skrzydło Żółtych Boksów w nowym schronisku międzygminnym</b></td><td>Burmistrz Konstancina proponuje gminom budowę nowego schroniska. Można od początku zaprojektować w nim część dla psów agresywnych</td><td>Budowa to lata; trzeba wejść w rozmowy, zanim powstanie projekt</td></tr>
@@ -390,13 +432,13 @@ h2{scroll-margin-top:60px}
   <h2>A co gdybyśmy zastrzegły markę od razu?</h2>
   <p>Domeny zolteboksy.pl i fundacjazolteboksy.pl są już nasze. Kolejnym krokiem może być zgłoszenie znaku w Urzędzie Patentowym. Zgłoszenie daje datę pierwszeństwa, a liczy się kolejność. Najbezpieczniej zgłosić <b>znak słowno-graficzny z nowym logo</b> (pies wychodzący z żółtego boksu): rysunek jest nasz od początku, co osłabia zarzut opisowości nazwy. Opłaty urzędowe to około 1 930 zł za 3 klasy na 10 lat: szkolenia (41), opieka nad zwierzętami (44) i publikacje (16).</p>
   <div class="scroll panel" style="margin-top:12px"><table>
-   <thead><tr><th>Gdzie ulokować prawa</th><th>Korzyści</th><th>Konsekwencje</th></tr></thead>
+   <thead><tr><th>Gdzie ulokować prawa</th><th>Korzyści</th><th>Na co uważać</th></tr></thead>
    <tbody>
     <tr><td><b>Teraz: trzy fundatorki wspólnie</b>, z pisemną umową o wspólności</td><td>Można zgłosić od ręki, zanim powstanie fundacja czy spółka; prawa zostają przy autorkach</td><td>Każda decyzja o znaku wymaga zgody trzech osób; potrzebna umowa na wypadek odejścia jednej z nich</td></tr>
     <tr><td><b>Docelowo: spółka fundatorek</b> (wniesienie znaku aportem)</td><td>Spółka udziela licencji fundacji i innym schroniskom i zarabia na nich; wartość marki rośnie w udziałach</td><td>Licencja dla fundacji musi być bezpłatna albo rynkowa i spisana, żeby nie podważyć statusu OPP</td></tr>
     <tr><td>Alternatywa: fundacja</td><td>Prosto przy grantach i darczyńcach</td><td>Majątek fundacji nie należy do fundatorek; zysk z licencji zostaje w fundacji</td></tr>
    </tbody></table></div>
-  <p class="note" style="margin-top:10px">Haczyk: zgłoszenie jest publikowane w biuletynie Urzędu Patentowego, więc plan przestaje być tajemnicą, a miasto może wtedy złożyć sprzeciw, bo schronisko używa nazwy od lat. Dlatego warto, żeby rzecznik patentowy najpierw ocenił to ryzyko i klasy, a nazwa była w zgłoszeniu połączona z naszym logo.</p>
+  <p class="note" style="margin-top:10px">Do sprawdzenia: zgłoszenie jest publikowane w biuletynie Urzędu Patentowego, więc plan przestaje być tajemnicą, a miasto może wtedy złożyć sprzeciw, bo schronisko używa nazwy od lat. Dlatego warto, żeby rzecznik patentowy najpierw ocenił to ryzyko i klasy, a nazwa była w zgłoszeniu połączona z naszym logo.</p>
  </div>
 </section>
 <section class="band hero" style="margin-top:0;padding-top:clamp(28px,4vw,60px)">
@@ -406,7 +448,7 @@ h2{scroll-margin-top:60px}
   <div class="grid2" style="margin-top:24px">
    <div><h3>Pytania do omówienia razem</h3>
     <ol><li>Czy chcemy dalej pracować razem i w jakim składzie?</li><li>Wyobraźmy sobie, że mamy miejsce, pieniądze na adaptację i finansowanie pracy na dwa lata. Czy chcemy taki ośrodek współtworzyć i jaką rolę każda z nas chce w nim pełnić?</li><li>Okres przejściowy z Paluchem czy czyste wyjście od 1 stycznia?</li><li>Czy fundacja zakładana przez trzy fundatorki rusza w styczniu?</li><li>Czy chcemy prowadzić placówkę z dyżurami przez cały rok, czy odpowiadać tylko za program behawioralny, a obiekt prowadzi ktoś inny?</li></ol></div>
-   <div><h3>Co mogłoby nas zatrzymać</h3>
+   <div><h3>Co sprawdzimy po drodze</h3>
     <ul><li>Ktoś inny podpisze z Paluchem umowę na 2027 rok</li><li>Miasto nie zgadza się na wspólne ustalenia w sprawie nazwy</li><li>W ciągu 12 miesięcy brak schroniska-partnera albo gminy płacącej stawkę za dobę</li><li>Brak danych o wynikach do pokazania gminom</li></ul></div>
   </div>
  </div>
@@ -425,23 +467,23 @@ const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 const OPTS=[
- {id:1,first:'Kontrakty z Paluchem trwają dalej',cash:'0 zł',full:'—',n:'Okres przejściowy z Paluchem',what:'Pracujemy na Paluchu jeszcze 3–6 miesięcy, a w tym czasie zakładamy fundację.',team:'Dorota, Klaudia i Jola, jak dziś',start:'nic',rev:'jak dziś: kontrakty Doroty i Klaudii (≈ 34 tys. zł miesięcznie razem)',sub:'3–6 miesięcy, warunki jak w 2026',fte:1.5,fteL:'jak dziś',cap:0,capL:'0 zł',inc:276,incL:'≈ 23 tys./mies.',col:'#2f49d1',
+ {id:1,pay:'Paluch, w ramach obecnych kontraktów',first:'Kontrakty z Paluchem trwają dalej',cash:'0 zł',full:'—',n:'Okres przejściowy z Paluchem',what:'Pracujemy na Paluchu jeszcze 3–6 miesięcy, a w tym czasie zakładamy fundację.',team:'Dorota, Klaudia i Jola, jak dziś',start:'nic',rev:'jak dziś: kontrakty Doroty i Klaudii (≈ 34 tys. zł miesięcznie razem)',sub:'3–6 miesięcy, warunki jak w 2026',fte:1.5,fteL:'jak dziś',cap:0,capL:'0 zł',inc:276,incL:'≈ 23 tys./mies.',col:'#2f49d1',
   plus:['Psy w żółtych boksach nie zostają bez opieki','Stały przychód na czas zakładania fundacji','Czas na negocjację danych i nazwy'],
   minus:['Schronisko musi ogłosić nowy przetarg, otwarty dla wszystkich','Dalsza praca w warunkach, które męczą','Trudno nie zdradzić planów'],
   kill:'Ktoś inny złoży ofertę albo schronisko znów wpisze 12 miesięcy i 7 dni w tygodniu.'},
- {id:2,first:'Konsultacje i jeden płatny warsztat (np. 20 osób × 350 zł)',cash:'≈ 5 tys. zł formalności oraz zapas na życie do pierwszych płatności (1–3 miesiące)',full:'≈ 100–200 tys. zł zapasu, jeśli wszystkie trzy wypłacają sobie pensje od stycznia',n:'Czyste wyjście od 1 stycznia',what:'Od 1 stycznia kończymy z Paluchem i zarabiamy na szkoleniach i konsultacjach.',team:'1 osoba do organizacji, na pół etatu lub cały',start:'≈ 20–30 tys. zł (rejestracja, znak, materiały)',rev:'≈ 100 tys. zł w pierwszym roku',sub:'Fundacja, kursy i praktyka prywatna',fte:0.75,fteL:'0,5–1 etatu',cap:30,capL:'≈ 20–30 tys. zł',inc:99,incL:'≈ 100 tys. w 1. roku',col:'#0b8f7d',
+ {id:2,pay:'właściciele psów, uczestnicy warsztatów, schroniska',first:'Konsultacje i jeden płatny warsztat (np. 20 osób × 350 zł)',cash:'≈ 5 tys. zł formalności oraz zapas na życie do pierwszych płatności (1–3 miesiące)',full:'≈ 100–200 tys. zł zapasu, jeśli wszystkie trzy wypłacają sobie pensje od stycznia',n:'Czyste wyjście od 1 stycznia',what:'Od 1 stycznia kończymy z Paluchem i zarabiamy na szkoleniach i konsultacjach.',team:'1 osoba do organizacji, na pół etatu lub cały',start:'≈ 20–30 tys. zł (rejestracja, znak, materiały)',rev:'≈ 100 tys. zł w pierwszym roku',sub:'Fundacja, kursy i praktyka prywatna',fte:0.75,fteL:'0,5–1 etatu',cap:30,capL:'≈ 20–30 tys. zł',inc:99,incL:'≈ 100 tys. w 1. roku',col:'#0b8f7d',
   plus:['Pełna swoboda od razu','Koniec obowiązku obecności 7 dni w tygodniu','Pełna energia na fundację i akademię'],
   minus:['Koniec kontraktów z Paluchem: Doroty (182 tys. zł w 2026) i Klaudii (223 tys. zł w 2026)','Psy z żółtych boksów mogą zostać bez opieki, ryzyko wizerunkowe','Brak dostępu do psów na praktyki'],
   kill:'Akademia nie zbierze kursantów w pierwszych miesiącach.'},
- {id:3,first:'Pilotaż: 4 psy przez 3 miesiące w istniejących boksach partnera, ≈ 40–45 tys. zł od gminy, operatora schroniska albo sponsora',cash:'kilka tys. zł (dojazdy, ubezpieczenie) do pierwszej faktury',full:'≈ 20–100 tys. zł na przystosowanie boksów, dopiero gdy płatnik podpisze umowę',n:'Ośrodek w cudzym schronisku',what:'Prowadzimy 6–10 boksów w innym schronisku; płaci gmina lub schronisko za dobę.',team:'2–3 behawiorystki',start:'≈ 20–100 tys. zł na przystosowanie boksów',rev:'≈ 250–370 tys. zł rocznie',sub:'6–10 miejsc jako partner lub podwykonawca',fte:2.5,fteL:'2–3 behawiorystki',cap:60,capL:'≈ 20–100 tys. zł',inc:310,incL:'≈ 250–370 tys./rok',col:'#e86a12',
+ {id:3,pay:'gminy, operatorzy schronisk i sponsorzy – za dzień pracy z psem',first:'Pilotaż: 4 psy przez 3 miesiące w istniejących boksach partnera, ≈ 40–45 tys. zł od gminy, operatora schroniska albo sponsora',cash:'kilka tys. zł (dojazdy, ubezpieczenie) do pierwszej faktury',full:'≈ 20–100 tys. zł na przystosowanie boksów, dopiero gdy płatnik podpisze umowę',n:'Ośrodek w cudzym schronisku',what:'Prowadzimy 6–10 boksów w innym schronisku; płaci gmina lub schronisko za dobę.',team:'2–3 behawiorystki',start:'≈ 20–100 tys. zł na przystosowanie boksów',rev:'≈ 250–370 tys. zł rocznie',sub:'6–10 miejsc jako partner lub podwykonawca',fte:2.5,fteL:'2–3 behawiorystki',cap:60,capL:'≈ 20–100 tys. zł',inc:310,incL:'≈ 250–370 tys./rok',col:'#e86a12',
   plus:['Bez prowadzenia schroniska: karmienie i sprzątanie po stronie gospodarza','Wzór już znany gminom (konkursy, porozumienia)','Szybki start, mały kapitał'],
   minus:['Zależność od gospodarza i jego zasad','Trzeba znaleźć partnera (np. Celestynów, Czaplinek)','Stawka za dobę wymaga osobnej pozycji w budżecie gminy'],
   kill:'W ciągu 12 miesięcy żadne schronisko ani gmina nie zgodzi się na stawkę za dobę.'},
- {id:4,first:'Listy intencyjne: od partnera z terenem lub obiektem i od płatnika za miejsca',cash:'tylko nasz czas na rozmowy, dopóki nie ma umów',full:'0,3–2 mln zł na adaptację lub budowę; finansuje partner (gmina, porozumienie gmin, operator, sponsor), nie my',n:'Duży ośrodek z partnerami, uruchamiany etapami',what:'Od początku projektujemy ośrodek na ok. 12 psów i szukamy finansowania na tę skalę. Psy przyjmujemy stopniowo, zaczynając od 4.',team:'na start 2–3 behawiorystki; przy 12 psach 5–6 osób z opiekunami',start:'0,3–2 mln zł od partnerów',rev:'≈ 0,6–0,7 mln zł rocznie przy 12 miejscach i 170–190 zł za dobę',sub:'skala docelowa, finansowanie i tempo przyjęć to trzy osobne decyzje',fte:5.5,fteL:'2–6 osób',cap:1000,capL:'0,3–2 mln zł od partnerów',inc:670,incL:'≈ 0,6–0,7 mln zł/rok',col:'#d1127b',
+ {id:4,pay:'gminy i operatorzy za miejsca; budowę finansuje partner',first:'Listy intencyjne: od partnera z terenem lub obiektem i od płatnika za miejsca',cash:'tylko nasz czas na rozmowy, dopóki nie ma umów',full:'0,3–2 mln zł na adaptację lub budowę; finansuje partner (gmina, porozumienie gmin, operator, sponsor), nie my',n:'Duży ośrodek z partnerami, uruchamiany etapami',what:'Od początku projektujemy ośrodek na ok. 12 psów i szukamy finansowania na tę skalę. Psy przyjmujemy stopniowo, zaczynając od 4.',team:'na start 2–3 behawiorystki; przy 12 psach 5–6 osób z opiekunami',start:'0,3–2 mln zł od partnerów',rev:'≈ 0,6–0,7 mln zł rocznie przy 12 miejscach i 170–190 zł za dobę',sub:'skala docelowa, finansowanie i tempo przyjęć to trzy osobne decyzje',fte:5.5,fteL:'2–6 osób',cap:1000,capL:'0,3–2 mln zł od partnerów',inc:670,incL:'≈ 0,6–0,7 mln zł/rok',col:'#d1127b',
   plus:['Skala od początku taka, jakiej potrzebują psy, a nie taka, na jaką nas stać','Inwestycję finansuje partner; my odpowiadamy za program behawioralny','Tempo przyjęć wyznaczają kadra, dobrostan i jakość pracy'],
   minus:['Teren lub obiekt i płatnik za miejsca to często dwa różne podmioty','Rozmowy z gminami i partnerami trwają miesiącami','Ktoś musi odpowiadać za obiekt i dyżury 7 dni w tygodniu: my albo osobny operator'],
   kill:'W ciągu ok. 6 miesięcy żaden partner nie zaoferuje terenu lub obiektu na piśmie albo żaden płatnik nie zadeklaruje miejsc na co najmniej rok.'},
- {id:5,first:'Jeden warsztat: rusza przy ok. 6 opłaconych miejscach (sala, materiały); ok. 18 miejsc pokrywa też pracę prowadzących',cash:'≈ 2 tys. zł, zwraca się z przedpłat',full:'185 tys. zł to strata narastająco do 2028 r. przy szybkim rozwoju Akademii, a nie kwota na start',n:'Akademia i licencje',what:'Szkolimy i certyfikujemy behawiorystów, a później udzielamy licencji. Działa obok każdej opcji.',team:'1 osoba do organizacji, na pół etatu',start:'≈ 185 tys. zł na pierwsze 2 lata, zanim zacznie zarabiać',rev:'≈ 100 tys. zł w 1. roku, ≈ 460 tys. zł w 2031',sub:'warstwa do każdej opcji',fte:0.5,fteL:'0,5–0,75 etatu',cap:185,capL:'≈ 185 tys. zł pomostu',inc:464,incL:'≈ 464 tys. w 2031 (bazowy)',col:'#7a4fd6',
+ {id:5,pay:'uczestnicy kursów i schroniska, później licencjobiorcy',first:'Jeden warsztat: rusza przy ok. 6 opłaconych miejscach (sala, materiały); ok. 18 miejsc pokrywa też pracę prowadzących',cash:'≈ 2 tys. zł, zwraca się z przedpłat',full:'185 tys. zł to strata narastająco do 2028 r. przy szybkim rozwoju Akademii, a nie kwota na start',n:'Akademia i licencje',what:'Szkolimy i certyfikujemy behawiorystów, a później udzielamy licencji. Działa obok każdej opcji.',team:'1 osoba do organizacji, na pół etatu',start:'≈ 185 tys. zł na pierwsze 2 lata, zanim zacznie zarabiać',rev:'≈ 100 tys. zł w 1. roku, ≈ 460 tys. zł w 2031',sub:'warstwa do każdej opcji',fte:0.5,fteL:'0,5–0,75 etatu',cap:185,capL:'≈ 185 tys. zł pomostu',inc:464,incL:'≈ 464 tys. w 2031 (bazowy)',col:'#7a4fd6',
   plus:['Wiedza zarabia bez psów na miejscu','Rynek zagraniczny (Hiszpania, Włochy)','Marka i rozpoznawalność'],
   minus:['Licencje są dodatkiem, nie główny dochód','Konkurencja: kurs za 9 000 zł','Potrzebne dane o wynikach i porozumienie w sprawie nazwy'],
   kill:'Brak danych o wynikach albo brak zgody miasta na nazwę.'}
@@ -452,13 +494,13 @@ document.getElementById('opts').innerHTML=OPTS.map(o=>`<div class="opt${o.id===1
  
  <h3><span style="display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:${o.col};color:#fff;font-size:14px;margin-right:6px;vertical-align:2px">${o.id}</span>${esc(o.n)}</h3>
  <p style="margin:2px 0 4px;font-size:14px">${esc(o.what)}</p>
- <dl class="kv"><dt>Kogo potrzeba</dt><dd>${esc(o.team)}</dd><dt>Pierwszy krok, za który ktoś płaci</dt><dd>${esc(o.first)}</dd><dt>Własna gotówka, zanim ktoś zapłaci</dt><dd class="est">${esc(o.cash)}</dd><dt>Pełny koszt kierunku</dt><dd class="est">${esc(o.full)}</dd><dt>Ile może przynieść</dt><dd class="est">${esc(o.rev)}</dd></dl>
+ <dl class="kv"><dt>Ile może przynieść</dt><dd class="est gain">${esc(o.rev)}</dd><dt>Kto zapłaci</dt><dd>${esc(o.pay)}</dd><dt>Pierwszy płatny krok</dt><dd>${esc(o.first)}</dd><dt>Kogo potrzeba</dt><dd>${esc(o.team)}</dd><dt>Własna gotówka, zanim ktoś zapłaci</dt><dd class="est">${esc(o.cash)}</dd><dt>Pełny koszt kierunku</dt><dd class="est">${esc(o.full)}</dd></dl>
 </div>`).join('');
 document.querySelector('.opts').insertAdjacentHTML('afterend','<p class="note" style="color:#3b3428;margin-top:12px">Kierunki można łączyć. Rozmowy o dużym ośrodku (4) mogą ruszyć od razu, równolegle z pierwszymi krokami; decyzja o kosztach zapada dopiero przy konkretnych ofertach partnerów.</p>');
 
 const EX=[OPTS[0],OPTS[1]];
-document.getElementById('exits').innerHTML=EX.map(o=>`<div class="panel"><h3 style="border-left:6px solid ${o.col};padding-left:10px">${esc(o.n)}</h3><p class="note">${esc(o.sub)}</p><div class="pc"><div class="plus"><h4>Korzyści</h4><ul>${o.plus.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div><div class="minus"><h4>Konsekwencje</h4><ul>${o.minus.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></div><div class="kill"><b>Haczyk:</b> ${esc(o.kill)}</div></div>`).join('');
-document.getElementById('detail').innerHTML=OPTS.slice(2).map(o=>`<div class="panel" style="border-top:6px solid ${o.col}"><h3>${o.id}. ${esc(o.n)}</h3><p class="note">${esc(o.what)} Kogo potrzeba: ${esc(o.team)}. Na start: ${esc(o.start)}. Może przynieść: ${esc(o.rev)}.</p><div class="pc"><div class="plus"><h4>Korzyści</h4><ul>${o.plus.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div><div class="minus"><h4>Konsekwencje</h4><ul>${o.minus.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></div><div class="kill"><b>Haczyk:</b> ${esc(o.kill)}</div></div>`).join('');
+document.getElementById('exits').innerHTML=EX.map(o=>`<div class="panel"><h3 style="border-left:6px solid ${o.col};padding-left:10px">${esc(o.n)}</h3><p class="note">${esc(o.sub)}</p><div class="pc"><div class="plus"><h4>Korzyści</h4><ul>${o.plus.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div><div class="minus"><h4>Na co uważać</h4><ul>${o.minus.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></div><div class="kill"><b>Do sprawdzenia:</b> ${esc(o.kill)}</div></div>`).join('');
+document.getElementById('detail').innerHTML=OPTS.slice(2).map(o=>`<div class="panel" style="border-top:6px solid ${o.col}"><h3>${o.id}. ${esc(o.n)}</h3><p class="note">${esc(o.what)} Może przynieść: ${esc(o.rev)}. Płaci: ${esc(o.pay)}. Pierwszy płatny krok: ${esc(o.first)}.</p><div class="pc"><div class="plus"><h4>Korzyści</h4><ul>${o.plus.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div><div class="minus"><h4>Na co uważać</h4><ul>${o.minus.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></div><div class="kill"><b>Do sprawdzenia:</b> ${esc(o.kill)}</div></div>`).join('');
 
 /* skąd pieniądze */
 const MIX=[['Gminy i schroniska: stawka za dzień pobytu psa (ok. 90 zł)',230,'--teal'],['„Mazowsze dla zwierząt”: dopłata województwa przez gminy',30,'--cob'],['Właściciele psów (część pobytów)',30,'--ora'],['Darczyńcy i zbiórki',10,'--fu']];
@@ -562,7 +604,7 @@ document.getElementById('path').innerHTML=ST.map(s=>{const c=s[3].startsWith('--
  return `<li><div class="when">${s[0]}</div><div class="dot" style="background:${c}"></div><div class="what"><b>${esc(s[1])}</b>${s[2].length?`<div class="tags">${s[2].map(n=>`<span class="tag"><i style="background:${OPTN[n][1]}"></i>${n}. ${OPTN[n][0]}</span>`).join('')}</div>`:''}</div></li>`}).join('');
 }
 
-(function(){const L=[['bez kupowania','Pierwsze kroki'],['rok Joli','Jola'],['przejście','Przejście'],['nowe miejsce','Miejsce dla psów'],['okazja','Czaplinek'],['policzyły','Rachunek'],['pieniądze','Pieniądze'],['wiedza','Akademia'],['rzadkość','Nisza'],['gdzie','Mapy'],['nazwą','Marka'],['zastrzegły','Prawa'],['ścieżka','Ścieżka i pytania']];
+(function(){const L=[['dobry moment','Szanse'],['bez kupowania','Pierwsze kroki'],['rok Joli','Jola'],['przejście','Przejście'],['nowe miejsce','Miejsce dla psów'],['okazja','Czaplinek'],['policzyły','Rachunek'],['pieniądze','Pieniądze'],['wiedza','Akademia'],['rzadkość','Nisza'],['gdzie','Mapy'],['nazwą','Marka'],['zastrzegły','Prawa'],['ścieżka','Ścieżka i pytania']];
  const nav=document.createElement('nav');nav.className='toc';nav.setAttribute('aria-label','Spis treści');
  const hs=[...document.querySelectorAll('h2')];
  L.forEach(([k,l],i)=>{const h=hs.find(x=>x.textContent.includes(k));if(!h)return;h.id=h.id||('s'+i);const a=document.createElement('a');a.href='#'+h.id;a.textContent=l;nav.append(a);});
